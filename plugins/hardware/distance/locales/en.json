@@ -1,0 +1,8 @@
+{
+  "distance.name": "HC-SR04 distance sensor",
+  "distance.description": "Ultrasonic trigger and echo; use a voltage divider on 5V echo.",
+  "label.distance": "Distance",
+  "label.maximum_distance_m": "Maximum distance (m)",
+  "label.read_sensor": "Read sensor",
+  "completed_read": "Read sensor completed"
+}

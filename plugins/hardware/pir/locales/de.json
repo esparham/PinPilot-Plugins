@@ -1,0 +1,13 @@
+{
+  "simulateMotion": "Bewegung simulieren",
+  "clearSimulatedMotion": "Bewegung beenden",
+  "motionDetected": "Bewegung erkannt",
+  "noMotion": "Keine Bewegung",
+  "pir.name": "Bewegungsmelder (PIR)",
+  "pir.description": "Verbinde den 3,3-V-kompatiblen OUT des PIR-Moduls mit dem gewählten GPIO und GND mit der Masse des Pi. Verwende die für das Modul angegebene Versorgungsspannung.",
+  "label.value": "Wert",
+  "label.motion_detected": "Bewegung erkannt",
+  "label.motion_cleared": "Keine Bewegung mehr",
+  "label.simulate_input": "Eingabe simulieren",
+  "label.poll_interface": "Schnittstelle abfragen"
+}

@@ -1,0 +1,102 @@
+{
+  "protocol": 2,
+  "plugin_id": "gpiozero-pir",
+  "name": "Motion sensor (PIR)",
+  "version": "2.0.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "pir",
+      "controls": [
+        {
+          "type": "toggle",
+          "action": "_simulate",
+          "parameter": "pressed",
+          "output": "value",
+          "mock_only": true,
+          "label": "simulateMotion",
+          "off_label": "clearSimulatedMotion"
+        }
+      ],
+      "status": {
+        "output": "value",
+        "labels": {
+          "true": "motionDetected",
+          "false": "noMotion"
+        }
+      },
+      "icon": "◉",
+      "name": "pir.name",
+      "category": "hardware",
+      "description": "pir.description",
+      "direction": "input",
+      "interface": "gpio",
+      "pin_roles": [
+        "digital"
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "label": "label.value",
+          "type": "boolean",
+          "nullable": true
+        }
+      ],
+      "options": [],
+      "events": [
+        {
+          "name": "motion",
+          "label": "label.motion_detected",
+          "payload": [
+            {
+              "name": "value",
+              "label": "label.value",
+              "type": "boolean",
+              "nullable": true
+            }
+          ]
+        },
+        {
+          "name": "clear",
+          "label": "label.motion_cleared",
+          "payload": [
+            {
+              "name": "value",
+              "label": "label.value",
+              "type": "boolean",
+              "nullable": true
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "_simulate",
+          "label": "label.simulate_input",
+          "parameters": [
+            {
+              "name": "pressed",
+              "type": "boolean"
+            }
+          ],
+          "hidden": true,
+          "local_only": true
+        },
+        {
+          "name": "_poll_interface",
+          "label": "label.poll_interface",
+          "hidden": true,
+          "interface_only": true,
+          "sample_interval_ms": 200
+        }
+      ],
+      "terminals": [
+        {
+          "id": "OUT",
+          "label": "OUT",
+          "capability": "gpio_edges"
+        }
+      ]
+    }
+  ]
+}

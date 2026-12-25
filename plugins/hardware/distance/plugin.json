@@ -1,0 +1,78 @@
+{
+  "protocol": 2,
+  "plugin_id": "gpiozero-distance",
+  "name": "HC-SR04 distance sensor",
+  "version": "2.0.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "distance",
+      "controls": [
+        {
+          "action": "read"
+        }
+      ],
+      "status": {
+        "output": "distance_m"
+      },
+      "icon": "↔",
+      "name": "distance.name",
+      "category": "hardware",
+      "description": "distance.description",
+      "direction": "sensor",
+      "interface": "gpio",
+      "pin_roles": [
+        "digital",
+        "digital"
+      ],
+      "outputs": [
+        {
+          "name": "distance_m",
+          "label": "label.distance",
+          "type": "number",
+          "unit": "m",
+          "nullable": true
+        }
+      ],
+      "options": [
+        {
+          "name": "max_distance",
+          "label": "label.maximum_distance_m",
+          "type": "number",
+          "default": 4,
+          "min": 0.1,
+          "max": 20
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "name": "read",
+          "label": "label.read_sensor",
+          "result": [
+            {
+              "name": "distance_m",
+              "label": "label.distance",
+              "type": "number",
+              "unit": "m",
+              "nullable": true
+            }
+          ],
+          "sample_interval_ms": 1000
+        }
+      ],
+      "terminals": [
+        {
+          "id": "TRIG",
+          "label": "TRIG",
+          "capability": "distance_read"
+        },
+        {
+          "id": "ECHO",
+          "label": "ECHO",
+          "capability": "distance_read"
+        }
+      ]
+    }
+  ]
+}

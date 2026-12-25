@@ -1,0 +1,104 @@
+{
+  "protocol": 2,
+  "plugin_id": "gpiozero-dht22",
+  "name": "DHT11 / DHT22 temperature/humidity",
+  "version": "2.0.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "dht22",
+      "controls": [
+        {
+          "action": "read"
+        }
+      ],
+      "status": {
+        "outputs": [
+          {
+            "output": "temperature_c",
+            "format": "text"
+          },
+          {
+            "output": "humidity_percent",
+            "format": "text"
+          }
+        ],
+        "message": "valueCValueRh"
+      },
+      "icon": "℃",
+      "name": "dht22.name",
+      "category": "hardware",
+      "description": "dht22.description",
+      "direction": "sensor",
+      "interface": "gpio",
+      "pin_roles": [
+        "digital"
+      ],
+      "outputs": [
+        {
+          "name": "temperature_c",
+          "label": "label.temperature",
+          "type": "number",
+          "unit": "°C",
+          "nullable": true
+        },
+        {
+          "name": "humidity_percent",
+          "label": "label.humidity",
+          "type": "number",
+          "unit": "%",
+          "nullable": true
+        }
+      ],
+      "options": [
+        {
+          "name": "model",
+          "label": "label.sensor_model",
+          "type": "text",
+          "default": "DHT22",
+          "options": [
+            {
+              "value": "DHT11",
+              "label": "DHT11"
+            },
+            {
+              "value": "DHT22",
+              "label": "DHT22"
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "name": "read",
+          "label": "label.read_sensor",
+          "result": [
+            {
+              "name": "temperature_c",
+              "label": "label.temperature",
+              "type": "number",
+              "unit": "°C",
+              "nullable": true
+            },
+            {
+              "name": "humidity_percent",
+              "label": "label.humidity",
+              "type": "number",
+              "unit": "%",
+              "nullable": true
+            }
+          ],
+          "sample_interval_ms": 2000
+        }
+      ],
+      "terminals": [
+        {
+          "id": "DATA",
+          "label": "label.data",
+          "capability": "dht_read"
+        }
+      ]
+    }
+  ]
+}

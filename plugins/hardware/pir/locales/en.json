@@ -1,0 +1,13 @@
+{
+  "simulateMotion": "Simulate motion",
+  "clearSimulatedMotion": "Clear motion",
+  "motionDetected": "Motion detected",
+  "noMotion": "No motion",
+  "pir.name": "Motion sensor (PIR)",
+  "pir.description": "Connect the PIR module’s 3.3 V-compatible OUT to the selected GPIO and GND to Pi ground. Use the supply voltage specified by the module.",
+  "label.value": "Value",
+  "label.motion_detected": "Motion detected",
+  "label.motion_cleared": "Motion cleared",
+  "label.simulate_input": "Simulate input",
+  "label.poll_interface": "Poll interface"
+}

@@ -1,0 +1,13 @@
+{
+  "channelValueValue": "Kanal {0}: {1} %",
+  "mcp3008.name": "Analogeingang (MCP3008)",
+  "mcp3008.description": "SPI-ADC mit festem SPI0-Anschluss und Kanal 0–7.",
+  "label.analog_level": "Analogwert",
+  "label.channel": "Kanal",
+  "label.adc_channel": "ADC-Kanal",
+  "label.automation_threshold": "Automatisierungsschwellenwert",
+  "label.value_above_threshold": "Wert über Schwellenwert",
+  "label.value_below_threshold": "Wert unter Schwellenwert",
+  "label.read_sensor": "Sensor auslesen",
+  "completed_read": "Aktion „Sensor auslesen“ abgeschlossen"
+}

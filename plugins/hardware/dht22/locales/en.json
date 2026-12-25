@@ -1,0 +1,11 @@
+{
+  "valueCValueRh": "{0} °C · {1}% RH",
+  "dht22.name": "DHT11 / DHT22 temperature/humidity",
+  "dht22.description": "Single-wire timing based digital sensor.",
+  "label.temperature": "Temperature",
+  "label.humidity": "Humidity",
+  "label.sensor_model": "Sensor model",
+  "label.read_sensor": "Read sensor",
+  "completed_read": "Read sensor completed",
+  "label.data": "Data"
+}

@@ -1,0 +1,8 @@
+{
+  "distance.name": "HC-SR04 Abstandssensor",
+  "distance.description": "Ultraschall-Trigger und Echo. Verwende einen Spannungsteiler für das 5-V-Echo.",
+  "label.distance": "Abstand",
+  "label.maximum_distance_m": "Maximalabstand (m)",
+  "label.read_sensor": "Sensor auslesen",
+  "completed_read": "Aktion „Sensor auslesen“ abgeschlossen"
+}

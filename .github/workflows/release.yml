@@ -1,0 +1,55 @@
+name: Validate and publish plugins
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: plugins-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: esparham/PinPilot
+          path: host
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r host/backend/requirements.txt -r host/backend/plugins/hardware/mpu6050/requirements.txt -r host/backend/plugins/hardware_interfaces/pico_interface/requirements.txt
+      - run: python -m unittest
+      - run: python build.py
+      - name: Install archives and test devices in mock mode
+        env:
+          PYTHONPATH: host
+        run: python integration.py
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cryptography
+      - run: python build.py
+        env:
+          RELEASE_TAG: catalog-${{ github.run_id }}-${{ github.run_attempt }}
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+      - run: gh release create "$TAG" dist/* --target "$GITHUB_SHA" --latest --generate-notes
+        env:
+          TAG: catalog-${{ github.run_id }}-${{ github.run_attempt }}
+          GH_TOKEN: ${{ github.token }}

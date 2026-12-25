@@ -1,0 +1,11 @@
+{
+  "valueCValueRh": "{0} °C · {1} % rF",
+  "dht22.name": "DHT11 / DHT22 Temperatur/Luftfeuchtigkeit",
+  "dht22.description": "Digitaler Sensor mit zeitbasierter Eindrahtkommunikation.",
+  "label.temperature": "Temperatur",
+  "label.humidity": "Luftfeuchtigkeit",
+  "label.sensor_model": "Sensormodell",
+  "label.read_sensor": "Sensor auslesen",
+  "completed_read": "Aktion „Sensor auslesen“ abgeschlossen",
+  "label.data": "Daten"
+}

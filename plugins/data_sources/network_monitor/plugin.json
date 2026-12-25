@@ -1,0 +1,193 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-network-monitor",
+  "name": "Network Monitor",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "network_monitor",
+      "name": {
+        "en": "Network Monitor",
+        "de": "Netzwerkmonitor"
+      },
+      "description": {
+        "en": "Check host reachability with ICMP ping or TCP and detect connectivity changes.",
+        "de": "Prüfe die Erreichbarkeit per ICMP-Ping oder TCP und erkenne Verbindungsänderungen."
+      },
+      "icon": "◎",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "options": [
+        {
+          "name": "host",
+          "label": {
+            "en": "Hostname or IP address",
+            "de": "Hostname oder IP-Adresse"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "method",
+          "label": {
+            "en": "Check method",
+            "de": "Prüfmethode"
+          },
+          "type": "text",
+          "default": "icmp",
+          "options": [
+            {
+              "value": "icmp",
+              "label": "ICMP ping"
+            },
+            {
+              "value": "tcp",
+              "label": "TCP"
+            }
+          ]
+        },
+        {
+          "name": "port",
+          "label": {
+            "en": "TCP port",
+            "de": "TCP-Port"
+          },
+          "type": "integer",
+          "default": 443,
+          "min": 1,
+          "max": 65535,
+          "show_if": {
+            "field": "method",
+            "equals": "tcp"
+          }
+        },
+        {
+          "name": "timeout_seconds",
+          "label": {
+            "en": "Timeout (seconds)",
+            "de": "Zeitlimit (Sekunden)"
+          },
+          "type": "integer",
+          "default": 2,
+          "min": 1,
+          "max": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "online",
+          "label": {
+            "en": "Online",
+            "de": "Erreichbar"
+          },
+          "type": "boolean"
+        },
+        {
+          "name": "latency_ms",
+          "label": {
+            "en": "Latency",
+            "de": "Latenz"
+          },
+          "type": "number",
+          "unit": "ms",
+          "nullable": true
+        }
+      ],
+      "actions": [
+        {
+          "name": "check",
+          "label": {
+            "en": "Check connection",
+            "de": "Verbindung prüfen"
+          },
+          "parameters": [],
+          "result": [
+            {
+              "name": "online",
+              "label": {
+                "en": "Online",
+                "de": "Erreichbar"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "latency_ms",
+              "label": {
+                "en": "Latency",
+                "de": "Latenz"
+              },
+              "type": "number",
+              "unit": "ms",
+              "nullable": true
+            }
+          ],
+          "sample_interval_ms": 10000,
+          "timeout_seconds": 15,
+          "always_sample": true
+        }
+      ],
+      "preview": true,
+      "events": [
+        {
+          "name": "online",
+          "label": {
+            "en": "Host online",
+            "de": "Host erreichbar"
+          },
+          "payload": [
+            {
+              "name": "online",
+              "label": {
+                "en": "Online",
+                "de": "Erreichbar"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "latency_ms",
+              "label": {
+                "en": "Latency",
+                "de": "Latenz"
+              },
+              "type": "number",
+              "unit": "ms",
+              "nullable": true
+            }
+          ]
+        },
+        {
+          "name": "offline",
+          "label": {
+            "en": "Host offline",
+            "de": "Host nicht erreichbar"
+          },
+          "payload": [
+            {
+              "name": "online",
+              "label": {
+                "en": "Online",
+                "de": "Erreichbar"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "latency_ms",
+              "label": {
+                "en": "Latency",
+                "de": "Latenz"
+              },
+              "type": "number",
+              "unit": "ms",
+              "nullable": true
+            }
+          ]
+        }
+      ],
+      "panels": {
+        "source": "index.html"
+      }
+    }
+  ]
+}

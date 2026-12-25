@@ -1,0 +1,92 @@
+{
+  "protocol": 2,
+  "plugin_id": "gpiozero-buzzer",
+  "name": "Buzzer",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "buzzer",
+      "controls": [
+        {
+          "type": "toggle",
+          "action": "on",
+          "off_action": "off",
+          "output": "value",
+          "label": "on",
+          "off_label": "off"
+        }
+      ],
+      "status": {
+        "output": "value",
+        "labels": {
+          "true": "on",
+          "false": "off"
+        }
+      },
+      "icon": "♫",
+      "name": "buzzer.name",
+      "category": "hardware",
+      "description": "buzzer.description",
+      "direction": "output",
+      "interface": "gpio",
+      "pin_roles": [
+        "digital"
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "label": "label.value",
+          "type": "boolean",
+          "nullable": true
+        }
+      ],
+      "options": [
+        {
+          "name": "active_high",
+          "label": "label.active_high",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "name": "on",
+          "label": "label.turn_on",
+          "parameters": []
+        },
+        {
+          "name": "off",
+          "label": "label.turn_off",
+          "parameters": []
+        },
+        {
+          "name": "toggle",
+          "label": "label.toggle",
+          "parameters": []
+        },
+        {
+          "name": "_power",
+          "label": "label.set_power",
+          "parameters": [
+            {
+              "name": "enabled",
+              "label": "label.enabled",
+              "type": "boolean",
+              "default": false
+            }
+          ],
+          "hidden": true
+        }
+      ],
+      "terminals": [
+        {
+          "id": "SIGNAL",
+          "label": "SIGNAL",
+          "capability": "digital_write"
+        }
+      ]
+    }
+  ]
+}

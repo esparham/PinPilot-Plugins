@@ -1,0 +1,13 @@
+{
+  "on": "On",
+  "off": "Off",
+  "relay.name": "Relay module",
+  "relay.description": "Relay module logic input; never drive a coil directly.",
+  "label.value": "Value",
+  "label.active_high": "Active high",
+  "label.turn_on": "Turn on",
+  "label.turn_off": "Turn off",
+  "label.toggle": "Toggle",
+  "label.set_power": "Set power",
+  "label.enabled": "Enabled"
+}

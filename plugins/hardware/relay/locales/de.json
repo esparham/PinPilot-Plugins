@@ -1,0 +1,13 @@
+{
+  "on": "Ein",
+  "off": "Aus",
+  "relay.name": "Relaismodul",
+  "relay.description": "Logikeingang eines Relaismoduls. Eine Spule niemals direkt ansteuern.",
+  "label.value": "Wert",
+  "label.active_high": "Aktiv bei High",
+  "label.turn_on": "Einschalten",
+  "label.turn_off": "Ausschalten",
+  "label.toggle": "Umschalten",
+  "label.set_power": "Ein-/Ausschalten",
+  "label.enabled": "Aktiviert"
+}

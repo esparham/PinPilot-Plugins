@@ -1,0 +1,112 @@
+{
+  "protocol": 2,
+  "plugin_id": "gpiozero-led_char_display",
+  "name": "Seven-segment character display",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "led_char_display",
+      "controls": [
+        {
+          "action": "write_text"
+        }
+      ],
+      "status": {
+        "output": "value",
+        "format": "text",
+        "waiting": "off"
+      },
+      "icon": "▣",
+      "name": "led_char_display.name",
+      "category": "hardware",
+      "description": "led_char_display.description",
+      "direction": "output",
+      "interface": "gpio",
+      "pin_roles": [
+        "digital",
+        "digital",
+        "digital",
+        "digital",
+        "digital",
+        "digital",
+        "digital",
+        "digital"
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "label": "label.value",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "options": [
+        {
+          "name": "active_high",
+          "label": "label.active_high",
+          "type": "boolean",
+          "default": true,
+          "help": "help.active_high"
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "name": "write_text",
+          "label": "label.display_character",
+          "parameters": [
+            {
+              "name": "text",
+              "label": "label.character",
+              "type": "text",
+              "default": "A"
+            }
+          ]
+        }
+      ],
+      "terminals": [
+        {
+          "id": "A",
+          "label": "A",
+          "capability": "digital_write"
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "capability": "digital_write"
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "capability": "digital_write"
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "capability": "digital_write"
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "capability": "digital_write"
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "capability": "digital_write"
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "capability": "digital_write"
+        },
+        {
+          "id": "DP",
+          "label": "DP",
+          "capability": "digital_write"
+        }
+      ]
+    }
+  ]
+}

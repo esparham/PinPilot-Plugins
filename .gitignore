@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 *.key
 .env
+*.panel.js
+*.panel.css

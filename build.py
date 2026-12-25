@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -21,22 +22,36 @@ def build(root, out):
             raise ValueError(f"Invalid or duplicate plugin ID {ident}")
         if meta["protocol"] != 2 or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", meta["version"]):
             raise ValueError(f"Invalid protocol or version for {ident}")
+        web = folder / "web"
+        if (web / "index.panel.ts").exists():
+            host = Path(os.getenv("PINPILOT_HOST", "../PinPilot")).resolve()
+            subprocess.run(["node", str(host / "frontend/app/plugin-ui/panels.mjs"), str(folder.resolve())],
+                           check=True, env={k: v for k, v in os.environ.items() if k != "CATALOG_SIGNING_KEY"})
         package = out / f"{ident}.pinpilot.zip"
         with ZipFile(package, "w") as archive:
             for file in sorted(folder.rglob("*")):
                 path = file.relative_to(folder)
                 if not file.is_file() or any(p.startswith(".") or p == "__pycache__" for p in path.parts):
                     continue
+                if file.suffix in {".vue", ".ts"}:
+                    continue
                 if file.is_symlink() or file.suffix in {".key", ".pyc"}:
                     raise ValueError(f"Unexpected package file {file}")
                 archive.writestr(ZipInfo(path.as_posix()), file.read_bytes(), compress_type=ZIP_DEFLATED)
         device = meta["devices"][0]
         locales = {f.stem: json.loads(f.read_text()) for f in (folder / "locales").glob("*.json")}
+
+        def localized(field):
+            value = device[field]
+            if isinstance(value, dict):
+                return value
+            return {lang: texts.get(value, value) for lang, texts in locales.items()}
+
         entries[ident] = {
             "plugin_id": ident, "version": meta["version"], "protocol": 2, "sdk": 1,
-            "category": device["category"],
-            "name": {lang: texts[device["name"]] for lang, texts in locales.items()},
-            "description": {lang: texts[device["description"]] for lang, texts in locales.items()},
+            "category": folder.parent.name,
+            "name": localized("name"),
+            "description": localized("description"),
             "sha256": hashlib.sha256(package.read_bytes()).hexdigest(),
         }
     if not entries:
@@ -47,6 +62,11 @@ def build(root, out):
 if __name__ == "__main__":
     out = Path("dist")
     entries = build(Path("plugins"), out)
+    current = {entry["plugin_id"] + ".pinpilot.zip" for entry in entries}
+    for stale in out.glob("*.pinpilot.zip"):
+        if stale.name not in current:
+            stale.unlink()
+    (out / "catalog.json").unlink(missing_ok=True)
     if tag := os.getenv("RELEASE_TAG"):
         key = Ed25519PrivateKey.from_private_bytes(base64.b64decode(os.environ["CATALOG_SIGNING_KEY"], validate=True))
         payload = json.dumps({"schema": 1, "tag": tag, "plugins": entries}, sort_keys=True)

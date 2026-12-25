@@ -1,0 +1,492 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-neopixel",
+  "name": "Addressable 1-wire LEDs",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "neopixel",
+      "name": "neopixel.name",
+      "description": "neopixel.description",
+      "category": "hardware",
+      "direction": "output",
+      "interface": "gpio",
+      "icon": "✦",
+      "pin_roles": [
+        "digital"
+      ],
+      "pin_ui": {
+        "labels": [
+          "label.din"
+        ],
+        "hint": "hint.wiring"
+      },
+      "controls": [
+        {
+          "type": "toggle",
+          "action": "on",
+          "off_action": "off",
+          "output": "is_on",
+          "label": "on",
+          "off_label": "off"
+        },
+        {
+          "type": "range",
+          "action": "set_brightness",
+          "parameter": "brightness",
+          "output": "brightness",
+          "label": "label.brightness"
+        },
+        {
+          "type": "color",
+          "action": "set_color",
+          "parameter": "color",
+          "output": "color",
+          "label": "label.set_color"
+        }
+      ],
+      "status": {
+        "output": "is_on",
+        "labels": {
+          "true": "on",
+          "false": "off"
+        }
+      },
+      "options": [
+        {
+          "name": "num_leds",
+          "label": "label.num_leds",
+          "type": "integer",
+          "default": 8,
+          "min": 1,
+          "max": 1024,
+          "help": "help.num_leds"
+        },
+        {
+          "name": "delay_ms",
+          "label": "label.delay_ms",
+          "type": "integer",
+          "default": 1,
+          "min": 0,
+          "max": 5000,
+          "unit": "ms",
+          "help": "help.delay_ms"
+        },
+        {
+          "name": "initial_brightness",
+          "label": "label.initial_brightness",
+          "type": "integer",
+          "default": 255,
+          "min": 1,
+          "max": 255,
+          "help": "help.initial_brightness"
+        },
+        {
+          "name": "auto_show",
+          "label": "label.auto_show",
+          "type": "boolean",
+          "default": true,
+          "help": "help.auto_show"
+        },
+        {
+          "name": "freq_hz",
+          "label": "label.freq_hz",
+          "type": "integer",
+          "default": 800000,
+          "min": 400000,
+          "max": 1200000,
+          "unit": "Hz",
+          "help": "help.freq_hz"
+        },
+        {
+          "name": "color_order",
+          "label": "label.color_order",
+          "type": "text",
+          "default": "GRB",
+          "options": [
+            {
+              "value": "RGB",
+              "label": "RGB"
+            },
+            {
+              "value": "RBG",
+              "label": "RBG"
+            },
+            {
+              "value": "GRB",
+              "label": "GRB"
+            },
+            {
+              "value": "GBR",
+              "label": "GBR"
+            },
+            {
+              "value": "BRG",
+              "label": "BRG"
+            },
+            {
+              "value": "BGR",
+              "label": "BGR"
+            },
+            {
+              "value": "RGBW",
+              "label": "RGBW"
+            },
+            {
+              "value": "RBGW",
+              "label": "RBGW"
+            },
+            {
+              "value": "GRBW",
+              "label": "GRBW"
+            },
+            {
+              "value": "GBRW",
+              "label": "GBRW"
+            },
+            {
+              "value": "BRGW",
+              "label": "BRGW"
+            },
+            {
+              "value": "BGRW",
+              "label": "BGRW"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "is_on",
+          "label": "label.is_on",
+          "type": "boolean"
+        },
+        {
+          "name": "brightness",
+          "label": "label.brightness",
+          "type": "integer"
+        },
+        {
+          "name": "color",
+          "label": "label.color_hex",
+          "type": "string"
+        },
+        {
+          "name": "num_leds",
+          "label": "label.num_leds",
+          "type": "integer"
+        },
+        {
+          "name": "pixels",
+          "label": "label.pixels",
+          "type": "array"
+        },
+        {
+          "name": "shown_pixels",
+          "label": "label.shown_pixels",
+          "type": "array"
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "name": "on",
+          "label": "label.turn_on",
+          "parameters": []
+        },
+        {
+          "name": "off",
+          "label": "label.turn_off",
+          "parameters": []
+        },
+        {
+          "name": "clear",
+          "label": "label.clear",
+          "parameters": []
+        },
+        {
+          "name": "show",
+          "label": "label.show",
+          "parameters": []
+        },
+        {
+          "name": "set_brightness",
+          "label": "label.set_brightness",
+          "parameters": [
+            {
+              "name": "brightness",
+              "label": "label.brightness",
+              "type": "integer",
+              "default": 255,
+              "min": 1,
+              "max": 255
+            }
+          ]
+        },
+        {
+          "name": "set_color",
+          "label": "label.set_color",
+          "parameters": [
+            {
+              "name": "color",
+              "label": "label.color_hex",
+              "type": "text",
+              "default": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "fill",
+          "label": "label.fill",
+          "parameters": [
+            {
+              "name": "r",
+              "label": "label.red",
+              "type": "integer",
+              "default": 255,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "g",
+              "label": "label.green",
+              "type": "integer",
+              "default": 255,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "b",
+              "label": "label.blue",
+              "type": "integer",
+              "default": 255,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "w",
+              "label": "label.white",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            }
+          ]
+        },
+        {
+          "name": "set_pixel",
+          "label": "label.set_pixel",
+          "parameters": [
+            {
+              "name": "pixel_num",
+              "label": "label.pixel_index",
+              "type": "integer",
+              "default": 0,
+              "min": 0
+            },
+            {
+              "name": "r",
+              "label": "label.red",
+              "type": "integer",
+              "default": 255,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "g",
+              "label": "label.green",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "b",
+              "label": "label.blue",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "w",
+              "label": "label.white",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            }
+          ]
+        },
+        {
+          "name": "set_pixel_line",
+          "label": "label.set_pixel_line",
+          "parameters": [
+            {
+              "name": "pixel1",
+              "label": "label.start_pixel",
+              "type": "integer",
+              "default": 0,
+              "min": 0
+            },
+            {
+              "name": "pixel2",
+              "label": "label.end_pixel",
+              "type": "integer",
+              "default": 7,
+              "min": 0
+            },
+            {
+              "name": "r",
+              "label": "label.red",
+              "type": "integer",
+              "default": 255,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "g",
+              "label": "label.green",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "b",
+              "label": "label.blue",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "w",
+              "label": "label.white",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            }
+          ]
+        },
+        {
+          "name": "set_pixel_line_gradient",
+          "label": "label.set_pixel_line_gradient",
+          "parameters": [
+            {
+              "name": "pixel1",
+              "label": "label.start_pixel",
+              "type": "integer",
+              "default": 0,
+              "min": 0
+            },
+            {
+              "name": "pixel2",
+              "label": "label.end_pixel",
+              "type": "integer",
+              "default": 7,
+              "min": 0
+            },
+            {
+              "name": "left_r",
+              "label": "label.left_red",
+              "type": "integer",
+              "default": 255,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "left_g",
+              "label": "label.left_green",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "left_b",
+              "label": "label.left_blue",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "right_r",
+              "label": "label.right_red",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "right_g",
+              "label": "label.right_green",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 255
+            },
+            {
+              "name": "right_b",
+              "label": "label.right_blue",
+              "type": "integer",
+              "default": 255,
+              "min": 0,
+              "max": 255
+            }
+          ]
+        },
+        {
+          "name": "rotate_left",
+          "label": "label.rotate_left",
+          "parameters": [
+            {
+              "name": "num_of_pixels",
+              "label": "label.num_of_pixels",
+              "type": "integer",
+              "default": 1,
+              "min": 0,
+              "nullable": true
+            }
+          ]
+        },
+        {
+          "name": "rotate_right",
+          "label": "label.rotate_right",
+          "parameters": [
+            {
+              "name": "num_of_pixels",
+              "label": "label.num_of_pixels",
+              "type": "integer",
+              "default": 1,
+              "min": 0,
+              "nullable": true
+            }
+          ]
+        },
+        {
+          "name": "set_frame",
+          "label": "label.set_frame",
+          "parameters": [
+            {
+              "name": "pixels",
+              "label": "label.pixels",
+              "type": "array",
+              "help": "help.frame"
+            }
+          ]
+        }
+      ],
+      "terminals": [
+        {
+          "id": "DIN",
+          "label": "label.din",
+          "capability": "addressable_led_write"
+        }
+      ]
+    }
+  ]
+}

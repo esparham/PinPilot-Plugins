@@ -1,0 +1,246 @@
+{
+  "protocol": 2,
+  "plugin_id": "uln2003-interface",
+  "name": "ULN2003 stepper motor driver",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "uln2003_interface",
+      "name": "uln2003_interface.name",
+      "category": "hardware",
+      "direction": "bus",
+      "description": "uln2003_interface.description",
+      "pin_roles": [
+        "digital",
+        "digital",
+        "digital",
+        "digital"
+      ],
+      "pin_ui": {
+        "labels": [
+          "IN1",
+          "IN2",
+          "IN3",
+          "IN4"
+        ]
+      },
+      "hardware_interface": {
+        "pin_state": true,
+        "layout": "block",
+        "pins": [
+          {
+            "id": "IN1",
+            "label": "IN1",
+            "position": 1,
+            "role": "signal"
+          },
+          {
+            "id": "IN2",
+            "label": "IN2",
+            "position": 2,
+            "role": "signal"
+          },
+          {
+            "id": "IN3",
+            "label": "IN3",
+            "position": 3,
+            "role": "signal"
+          },
+          {
+            "id": "IN4",
+            "label": "IN4",
+            "position": 4,
+            "role": "signal"
+          },
+          {
+            "id": "GND",
+            "label": "GND",
+            "position": 5,
+            "role": "ground"
+          },
+          {
+            "id": "VCC",
+            "label": "VCC",
+            "position": 6,
+            "role": "power"
+          },
+          {
+            "id": "OUT1",
+            "label": "OUT1",
+            "position": 7,
+            "role": "digital_write"
+          },
+          {
+            "id": "OUT2",
+            "label": "OUT2",
+            "position": 8,
+            "role": "digital_write"
+          },
+          {
+            "id": "OUT3",
+            "label": "OUT3",
+            "position": 9,
+            "role": "digital_write"
+          },
+          {
+            "id": "OUT4",
+            "label": "OUT4",
+            "position": 10,
+            "role": "digital_write"
+          },
+          {
+            "id": "COM",
+            "label": "label.motor_common",
+            "position": 11,
+            "role": "power"
+          }
+        ],
+        "upstream": [
+          "IN1",
+          "IN2",
+          "IN3",
+          "IN4"
+        ],
+        "endpoints": [
+          {
+            "id": "OUT1",
+            "pin": "OUT1",
+            "capabilities": [
+              "digital_write"
+            ]
+          },
+          {
+            "id": "OUT2",
+            "pin": "OUT2",
+            "capabilities": [
+              "digital_write"
+            ]
+          },
+          {
+            "id": "OUT3",
+            "pin": "OUT3",
+            "capabilities": [
+              "digital_write"
+            ]
+          },
+          {
+            "id": "OUT4",
+            "pin": "OUT4",
+            "capabilities": [
+              "digital_write"
+            ]
+          }
+        ]
+      },
+      "events": [
+        {
+          "name": "movement_completed",
+          "label": "label.movement_completed",
+          "payload": [
+            {"name": "steps", "label": "label.steps", "type": "integer", "required": true},
+            {"name": "position", "label": "label.position", "type": "integer", "required": true}
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "__read_state",
+          "label": "label.read_current_state",
+          "inspection_only": true,
+          "result": [
+            {
+              "name": "outputs",
+              "label": "label.last_commanded_outputs",
+              "type": "object",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "unipolar_stepper",
+      "name": "unipolar_stepper.name",
+      "category": "hardware",
+      "direction": "output",
+      "icon": "\u26ed",
+      "description": "unipolar_stepper.description",
+      "terminals": [
+        {
+          "id": "COIL1",
+          "label": "label.coil_1",
+          "capability": "digital_write"
+        },
+        {
+          "id": "COIL2",
+          "label": "label.coil_2",
+          "capability": "digital_write"
+        },
+        {
+          "id": "COIL3",
+          "label": "label.coil_3",
+          "capability": "digital_write"
+        },
+        {
+          "id": "COIL4",
+          "label": "label.coil_4",
+          "capability": "digital_write"
+        }
+      ],
+      "options": [
+        {
+          "name": "step_delay_ms",
+          "label": "label.half_step_delay_ms",
+          "type": "integer",
+          "default": 5,
+          "min": 2,
+          "max": 20
+        },
+        {
+          "name": "hold",
+          "label": "label.hold_torque_after_movement",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "position",
+          "label": "label.commanded_position_half_steps",
+          "type": "integer"
+        }
+      ],
+      "actions": [
+        {
+          "name": "move",
+          "label": "label.move_half_steps",
+          "parameters": [
+            {
+              "name": "steps",
+              "label": "label.steps_negative_reverses_direction",
+              "type": "integer",
+              "default": 64,
+              "min": -256,
+              "max": 256
+            }
+          ],
+          "timeout_seconds": 30
+        },
+        {
+          "name": "release",
+          "label": "label.release_coils",
+          "parameters": []
+        }
+      ],
+      "controls": [
+        {
+          "action": "move"
+        },
+        {
+          "action": "release"
+        }
+      ]
+    }
+  ]
+}

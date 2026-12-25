@@ -1,0 +1,474 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-email-client",
+  "name": "Email Client",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "email_client",
+      "name": {"en": "Email Client", "de": "E-Mail-Client"},
+      "icon": "✉",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "description": {
+        "en": "Read, search, organize, and send emails with presets for popular providers or custom IMAP/SMTP settings.",
+        "de": "E-Mails lesen, durchsuchen, organisieren und senden. Nutze Voreinstellungen gängiger Anbieter oder eigene IMAP- und SMTP-Einstellungen."
+      },
+      "panels": {
+        "source": "index.html"
+      },
+      "options": [
+        {
+          "name": "provider",
+          "label": "Email provider",
+          "type": "text",
+          "required": true,
+          "default": "gmail",
+          "options": [
+            { "value": "gmail", "label": "Gmail (imap.gmail.com / smtp.gmail.com)" },
+            { "value": "outlook", "label": "Outlook / Microsoft 365 (outlook.office365.com)" },
+            { "value": "yahoo", "label": "Yahoo Mail (imap.mail.yahoo.com / smtp.mail.yahoo.com)" },
+            { "value": "icloud", "label": "iCloud Mail (imap.mail.me.com / smtp.mail.me.com)" },
+            { "value": "fastmail", "label": "Fastmail (imap.fastmail.com / smtp.fastmail.com)" },
+            { "value": "zoho", "label": "Zoho Mail (imap.zoho.com / smtp.zoho.com)" },
+            { "value": "custom", "label": "Custom IMAP / SMTP server" }
+          ]
+        },
+        {
+          "name": "email_address",
+          "label": "Email address",
+          "type": "text",
+          "required": true,
+          "help": "Used as the From address and default sign-in username."
+        },
+        {
+          "name": "display_name",
+          "label": "Display name",
+          "type": "text",
+          "default": "",
+          "help": "Optional sender name shown to recipients."
+        },
+        {
+          "name": "username",
+          "label": "Username (optional)",
+          "type": "text",
+          "default": "",
+          "help": "Leave blank to sign in with your email address."
+        },
+        {
+          "name": "password",
+          "label": "Password or app password",
+          "type": "secret",
+          "help": "Use an app-specific password for Gmail, iCloud, or Yahoo when 2FA is enabled."
+        },
+        {
+          "name": "imap_host",
+          "label": "IMAP host",
+          "type": "text",
+          "default": "",
+          "help": "IMAP server hostname, e.g. mail.example.com.",
+          "show_if": { "field": "provider", "equals": "custom" }
+        },
+        {
+          "name": "imap_port",
+          "label": "IMAP port",
+          "type": "integer",
+          "default": 993,
+          "min": 1,
+          "max": 65535,
+          "show_if": { "field": "provider", "equals": "custom" }
+        },
+        {
+          "name": "imap_security",
+          "label": "IMAP security",
+          "type": "text",
+          "default": "ssl",
+          "options": [
+            { "value": "ssl", "label": "SSL / TLS (993)" },
+            { "value": "starttls", "label": "STARTTLS (143)" },
+            { "value": "none", "label": "Plaintext" }
+          ],
+          "show_if": { "field": "provider", "equals": "custom" }
+        },
+        {
+          "name": "smtp_host",
+          "label": "SMTP host",
+          "type": "text",
+          "default": "",
+          "help": "SMTP server hostname, e.g. smtp.example.com.",
+          "show_if": { "field": "provider", "equals": "custom" }
+        },
+        {
+          "name": "smtp_port",
+          "label": "SMTP port",
+          "type": "integer",
+          "default": 465,
+          "min": 1,
+          "max": 65535,
+          "show_if": { "field": "provider", "equals": "custom" }
+        },
+        {
+          "name": "smtp_security",
+          "label": "SMTP security",
+          "type": "text",
+          "default": "ssl",
+          "options": [
+            { "value": "ssl", "label": "SSL / TLS (465)" },
+            { "value": "starttls", "label": "STARTTLS (587)" },
+            { "value": "none", "label": "Plaintext" }
+          ],
+          "show_if": { "field": "provider", "equals": "custom" }
+        },
+        {
+          "name": "default_folder",
+          "label": "Default folder",
+          "type": "text",
+          "default": "INBOX"
+        },
+        {
+          "name": "poll_enabled",
+          "label": "listenForNewEmail",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "poll_interval_seconds",
+          "label": "fallbackPollInterval",
+          "help": "fallbackPollHelp",
+          "type": "integer",
+          "default": 30,
+          "min": 5,
+          "max": 3600,
+          "show_if": { "field": "poll_enabled", "equals": true }
+        },
+        {
+          "name": "enable_calendar",
+          "label": "Sync Calendar (CalDAV)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "enable_contacts",
+          "label": "Sync Contacts (CardDAV)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "enable_notes",
+          "label": "Sync Notes (IMAP Notes folder)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "notes_folder",
+          "label": "Notes folder",
+          "type": "text",
+          "default": "Notes",
+          "help": "IMAP folder used to store synced notes."
+        },
+        {
+          "name": "caldav_url",
+          "label": "CalDAV URL (optional)",
+          "type": "text",
+          "default": "",
+          "help": "CalDAV server URL for Calendar sync.",
+          "show_if": { "field": "provider", "equals": "custom" }
+        },
+        {
+          "name": "carddav_url",
+          "label": "CardDAV URL (optional)",
+          "type": "text",
+          "default": "",
+          "help": "CardDAV server URL for Contacts sync.",
+          "show_if": { "field": "provider", "equals": "custom" }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "unread_count",
+          "label": "Unread count",
+          "type": "integer"
+        },
+        {
+          "name": "latest_from",
+          "label": "Latest sender",
+          "type": "text"
+        },
+        {
+          "name": "latest_subject",
+          "label": "Latest subject",
+          "type": "text"
+        },
+        {
+          "name": "latest_date",
+          "label": "Latest date",
+          "type": "text"
+        },
+        {
+          "name": "folder",
+          "label": "Folder",
+          "type": "text"
+        },
+        {
+          "name": "today_events_count",
+          "label": "Today's events",
+          "type": "integer"
+        }
+      ],
+      "status": {
+        "output": "unread_count",
+        "format": "count",
+        "message": "{0} unread",
+        "waiting": "Not checked yet"
+      },
+      "events": [
+        {
+          "name": "email_received",
+          "label": "New email received",
+          "payload": [
+            { "name": "uid", "label": "UID", "type": "text" },
+            { "name": "from", "label": "From", "type": "text" },
+            { "name": "subject", "label": "Subject", "type": "text" },
+            { "name": "date", "label": "Date", "type": "text" },
+            { "name": "snippet", "label": "Snippet", "type": "text" },
+            { "name": "folder", "label": "Folder", "type": "text" }
+          ]
+        },
+        {
+          "name": "email_sent",
+          "label": "Email sent",
+          "payload": [
+            { "name": "to", "label": "To", "type": "text" },
+            { "name": "subject", "label": "Subject", "type": "text" },
+            { "name": "message_id", "label": "Message ID", "type": "text" }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "ensure_inbox_listener",
+          "label": "maintainInboxListener",
+          "hidden": true,
+          "inspection_only": true
+        },
+        {
+          "name": "check_inbox",
+          "label": "Check inbox",
+          "result": [
+            { "name": "unread_count", "label": "Unread count", "type": "integer" },
+            { "name": "latest_from", "label": "Latest sender", "type": "text" },
+            { "name": "latest_subject", "label": "Latest subject", "type": "text" },
+            { "name": "latest_date", "label": "Latest date", "type": "text" },
+            { "name": "folder", "label": "Folder", "type": "text" },
+            { "name": "new_email", "label": "New email detected", "type": "boolean" }
+          ]
+        },
+        {
+          "name": "test_connection",
+          "label": "Test connection",
+          "result": [
+            { "name": "imap_ok", "label": "IMAP connected", "type": "boolean" },
+            { "name": "smtp_ok", "label": "SMTP connected", "type": "boolean" },
+            { "name": "provider", "label": "Provider", "type": "text" },
+            { "name": "email_address", "label": "Email address", "type": "text" },
+            { "name": "imap_host", "label": "IMAP host", "type": "text" },
+            { "name": "smtp_host", "label": "SMTP host", "type": "text" }
+          ]
+        },
+        {
+          "name": "list_folders",
+          "label": "List folders",
+          "result": [
+            { "name": "folders", "label": "Folders", "type": "array", "workflow_only": true }
+          ]
+        },
+        {
+          "name": "list_messages",
+          "label": "List messages",
+          "parameters": [
+            { "name": "folder", "label": "Folder", "type": "text", "default": "INBOX" },
+            { "name": "search", "label": "Search query", "type": "text", "default": "" },
+            { "name": "unread_only", "label": "Unread only", "type": "boolean", "default": false },
+            { "name": "limit", "label": "Page size", "type": "integer", "min": 1, "max": 100, "default": 25 },
+            { "name": "page", "label": "Page", "type": "integer", "min": 1, "max": 10000, "default": 1 }
+          ],
+          "result": [
+            { "name": "messages", "label": "Messages", "type": "array", "workflow_only": true },
+            { "name": "total", "label": "Total messages", "type": "integer" },
+            { "name": "unread_count", "label": "Unread count", "type": "integer" },
+            { "name": "folder", "label": "Folder", "type": "text" },
+            { "name": "page", "label": "Page", "type": "integer" },
+            { "name": "has_more", "label": "Has more", "type": "boolean" }
+          ]
+        },
+        {
+          "name": "read_message",
+          "label": "Read message",
+          "parameters": [
+            { "name": "folder", "label": "Folder", "type": "text", "default": "INBOX" },
+            { "name": "uid", "label": "Message UID", "type": "text", "required": true },
+            { "name": "mark_read", "label": "Mark as read", "type": "boolean", "default": true }
+          ],
+          "result": [
+            { "name": "message", "label": "Message", "type": "object", "workflow_only": true },
+            { "name": "uid", "label": "Message UID", "type": "text" },
+            { "name": "from", "label": "From", "type": "text" },
+            { "name": "subject", "label": "Subject", "type": "text" },
+            { "name": "date", "label": "Date", "type": "text" }
+          ]
+        },
+        {
+          "name": "send_email",
+          "label": "Send email",
+          "parameters": [
+            { "name": "to", "label": "To", "type": "text", "required": true },
+            { "name": "cc", "label": "Cc", "type": "text", "default": "" },
+            { "name": "bcc", "label": "Bcc", "type": "text", "default": "" },
+            { "name": "subject", "label": "Subject", "type": "text", "required": true },
+            { "name": "body", "label": "Body", "type": "text", "default": "" },
+            { "name": "is_html", "label": "HTML body", "type": "boolean", "default": false },
+            { "name": "in_reply_to", "label": "In-Reply-To", "type": "text", "default": "" },
+            { "name": "references", "label": "References", "type": "text", "default": "" }
+          ],
+          "result": [
+            { "name": "sent", "label": "Sent", "type": "boolean" },
+            { "name": "message_id", "label": "Message ID", "type": "text" },
+            { "name": "to", "label": "To", "type": "text" },
+            { "name": "subject", "label": "Subject", "type": "text" }
+          ]
+        },
+        {
+          "name": "update_flags",
+          "label": "Update message flags",
+          "parameters": [
+            { "name": "folder", "label": "Folder", "type": "text", "default": "INBOX" },
+            { "name": "uid", "label": "Message UID", "type": "text", "required": true },
+            { "name": "seen", "label": "Read", "type": "boolean", "nullable": true, "default": null },
+            { "name": "flagged", "label": "Starred", "type": "boolean", "nullable": true, "default": null }
+          ],
+          "result": [
+            { "name": "uid", "label": "Message UID", "type": "text" },
+            { "name": "seen", "label": "Read", "type": "boolean" },
+            { "name": "flagged", "label": "Starred", "type": "boolean" }
+          ]
+        },
+        {
+          "name": "delete_message",
+          "label": "Delete message",
+          "parameters": [
+            { "name": "folder", "label": "Folder", "type": "text", "default": "INBOX" },
+            { "name": "uid", "label": "Message UID", "type": "text", "required": true },
+            { "name": "permanent", "label": "Delete permanently", "type": "boolean", "default": false }
+          ],
+          "result": [
+            { "name": "deleted", "label": "Deleted", "type": "boolean" },
+            { "name": "uid", "label": "Message UID", "type": "text" }
+          ]
+        },
+        {
+          "name": "list_notes",
+          "label": "List notes",
+          "result": [
+            { "name": "notes", "label": "Notes", "type": "array", "workflow_only": true },
+            { "name": "folder", "label": "Folder", "type": "text" }
+          ]
+        },
+        {
+          "name": "save_note",
+          "label": "Save note",
+          "parameters": [
+            { "name": "uid", "label": "Existing note UID", "type": "text", "default": "" },
+            { "name": "title", "label": "Title", "type": "text", "required": true },
+            { "name": "body", "label": "Body", "type": "text", "default": "" }
+          ],
+          "result": [
+            { "name": "saved", "label": "Saved", "type": "boolean" },
+            { "name": "title", "label": "Title", "type": "text" }
+          ]
+        },
+        {
+          "name": "delete_note",
+          "label": "Delete note",
+          "parameters": [
+            { "name": "uid", "label": "Note UID", "type": "text", "required": true }
+          ],
+          "result": [
+            { "name": "deleted", "label": "Deleted", "type": "boolean" },
+            { "name": "uid", "label": "Note UID", "type": "text" }
+          ]
+        },
+        {
+          "name": "list_events",
+          "label": "List calendar events",
+          "result": [
+            { "name": "events", "label": "Events", "type": "array", "workflow_only": true },
+            { "name": "today_events_count", "label": "Today's events", "type": "integer" },
+            { "name": "calendar_url", "label": "Calendar URL", "type": "text" }
+          ]
+        },
+        {
+          "name": "create_event",
+          "label": "Create calendar event",
+          "parameters": [
+            { "name": "summary", "label": "Title", "type": "text", "required": true },
+            { "name": "start", "label": "Start (ISO)", "type": "text", "required": true },
+            { "name": "end", "label": "End (ISO)", "type": "text", "default": "" },
+            { "name": "location", "label": "Location", "type": "text", "default": "" },
+            { "name": "description", "label": "Description", "type": "text", "default": "" }
+          ],
+          "result": [
+            { "name": "created", "label": "Created", "type": "boolean" },
+            { "name": "uid", "label": "Event UID", "type": "text" },
+            { "name": "href", "label": "Event URL", "type": "text" }
+          ]
+        },
+        {
+          "name": "delete_event",
+          "label": "Delete calendar event",
+          "parameters": [
+            { "name": "href", "label": "Event URL", "type": "text", "required": true }
+          ],
+          "result": [
+            { "name": "deleted", "label": "Deleted", "type": "boolean" }
+          ]
+        },
+        {
+          "name": "list_contacts",
+          "label": "List contacts",
+          "result": [
+            { "name": "contacts", "label": "Contacts", "type": "array", "workflow_only": true },
+            { "name": "addressbook_url", "label": "Addressbook URL", "type": "text" }
+          ]
+        },
+        {
+          "name": "save_contact",
+          "label": "Save contact",
+          "parameters": [
+            { "name": "name", "label": "Full name", "type": "text", "required": true },
+            { "name": "email", "label": "Email", "type": "text", "default": "" },
+            { "name": "phone", "label": "Phone", "type": "text", "default": "" },
+            { "name": "org", "label": "Organization", "type": "text", "default": "" },
+            { "name": "note", "label": "Note", "type": "text", "default": "" }
+          ],
+          "result": [
+            { "name": "saved", "label": "Saved", "type": "boolean" },
+            { "name": "uid", "label": "Contact UID", "type": "text" },
+            { "name": "href", "label": "Contact URL", "type": "text" }
+          ]
+        },
+        {
+          "name": "delete_contact",
+          "label": "Delete contact",
+          "parameters": [
+            { "name": "href", "label": "Contact URL", "type": "text", "required": true }
+          ],
+          "result": [
+            { "name": "deleted", "label": "Deleted", "type": "boolean" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "pca9685_interface.name": "PCA9685 PWM interface",
+  "pca9685_interface.description": "Sixteen independently dimmable PWM channels. Connect via Pi I²C1 or a compatible interface.",
+  "label.read_current_state": "Read current state",
+  "label.configured_frequency_hz": "Configured frequency (Hz)",
+  "label.last_written_duty_cycles_0_1": "Last written duty cycles (0–1)",
+  "label.i_c_address_decimal": "I²C address (decimal)",
+  "label.pwm_frequency_hz": "PWM frequency (Hz)",
+  "label.channel_changed": "Channel output changed",
+  "label.pin": "Pin",
+  "label.previous": "Previous value",
+  "label.value": "Value"
+}

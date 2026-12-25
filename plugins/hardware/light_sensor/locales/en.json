@@ -1,0 +1,15 @@
+{
+  "light": "Light",
+  "dark": "Dark",
+  "light_sensor.name": "Light sensor (LDR + RC)",
+  "light_sensor.description": "GPIO Zero LightSensor; requires an LDR/capacitor RC circuit.",
+  "label.light_level": "Light level",
+  "label.light_detected": "Light detected",
+  "label.light_threshold": "Light threshold",
+  "label.charge_time_limit_seconds": "Charge time limit (seconds)",
+  "label.samples_to_average": "Samples to average",
+  "label.dark": "Dark",
+  "label.light": "Light",
+  "label.read_sensor": "Read sensor",
+  "completed_read": "Read sensor completed"
+}

@@ -12,16 +12,37 @@ def run(root):
     os.environ.pop("PINPILOT_MQTT_HOST", None)
     from backend.plugins import package_directory, check_package, v2
 
+    installed = set()
     for archive in sorted(Path("dist").glob("*.pinpilot.zip")):
         package = v2.install(package_directory(), archive.read_bytes(), check_package)
         v2.register(package)
-    missing = {"dht22", "distance", "mcp3008", "pir"} - v2.KINDS.keys()
-    if missing:
-        raise RuntimeError(f"Missing devices: {missing}")
+        installed.update(package.devices)
+    expected = {
+        "buzzer", "dht22", "distance", "infrared_receiver", "lcd1602_pcf8574",
+        "led_bar_graph", "led_board", "led_char_display", "light_sensor", "mpu6050", "neopixel",
+        "pir", "rc522", "relay", "rotary_encoder", "rotary_potentiometer", "servo",
+        "dc_motor", "l293d_interface", "mcp3008_interface", "pca9685_interface", "uln2003_interface",
+        "unipolar_stepper", "bluetooth_le", "email_client", "ftp", "network_monitor", "serial_usb",
+        "ssh", "telegram_bot",
+    }
+    if expected != installed:
+        raise RuntimeError(f"Missing devices: {expected - installed}, unexpected: {installed - expected}")
     tests = [
         "test_hardware.MotionSensorTests",
-        "plugins.test_interfaces.HardwareInterfaceTests.test_dht_over_pico",
-        "plugins.test_interfaces.HardwareInterfaceTests.test_stock_devices_use_pico_and_keep_their_actions",
+        "test_hardware.MPU6050Tests",
+        "test_hardware.RC522Tests",
+        "plugins.test_interfaces",
+        "plugins.test_email_client",
+        "plugins.test_ftp",
+        "plugins.test_monitor_sources",
+        "plugins.test_telegram_bot",
+        "plugins.test_infrared_receiver",
+        "test_roadmap.RoadmapTests.test_analog_interfaces_publish_threshold_ports_and_keep_pico_sampling",
+        "test_roadmap.RoadmapTests.test_rc522_polls_and_triggers_once_per_tag_presentation",
+        "test_roadmap.RoadmapTests.test_rc522_block_actions_validate_target_and_skip_sector_trailers",
+        "plugins.test_v2.PluginV2Tests.test_mpu6050_publishes_mock_readings_and_shares_i2c_pins_by_address",
+        "plugins.test_v2.PluginV2Tests.test_mpu6050_completed_read_sends_zero_acceleration_to_result_viewer",
+        "plugins.test_v2.PluginV2Tests.test_infrared_code_reaches_result_viewer_in_draft_and_live_runs",
         "plugins.test_v2.PluginV2Tests.test_device_status_uses_a_declared_output_and_is_exposed_to_the_ui",
         "plugins.test_v2.PluginV2Tests.test_device_status_can_select_multiple_outputs_in_display_order",
         "plugins.test_v2.PluginV2Tests.test_motion_trigger_draft_uses_the_last_matching_sensor_event",

@@ -1,0 +1,13 @@
+{
+  "on": "On",
+  "off": "Off",
+  "buzzer.name": "Buzzer",
+  "buzzer.description": "Active buzzer module.",
+  "label.value": "Value",
+  "label.active_high": "Active high",
+  "label.turn_on": "Turn on",
+  "label.turn_off": "Turn off",
+  "label.toggle": "Toggle",
+  "label.set_power": "Set power",
+  "label.enabled": "Enabled"
+}

@@ -2,14 +2,13 @@
 
 This repository publishes optional protocol v2 packages for [PinPilot](https://github.com/esparham/PinPilot). Start with **Plugins → Marketplace** in PinPilot, or download a single `.pinpilot.zip` from Releases and upload it under **Installed**. Installation needs access to PyPI for any missing dependencies.
 
-| Package | Device |
+| Category | Packages |
 | --- | --- |
-| gpiozero-dht22 | DHT11 and DHT22 temperature and humidity |
-| gpiozero-distance | HC-SR04 ultrasonic distance |
-| gpiozero-mcp3008 | Single-channel MCP3008 analog input |
-| gpiozero-pir | PIR motion sensor |
+| Hardware | Servo (position and angle), buzzer, infrared receiver, LCD1602, LED bar graph, LED board, seven-segment display, light sensor, MPU6050, addressable LEDs, RC522, relay, rotary encoder, rotary potentiometer, DHT11/DHT22, HC-SR04, PIR |
+| Hardware interfaces | L293D motor driver, MCP3008, PCA9685 PWM, ULN2003 stepper motor driver |
+| Data sources | Bluetooth LE, Email Client, FTP, Network Monitor, Serial / USB, SSH, Telegram Bot |
 
-The multi-channel MCP3008 hardware interface ships with PinPilot. These packages require the host SDK with `backend.plugins.sdk.gpio_hooks`. For real Pi GPIO, ensure the service user can access GPIO and SPI as needed. Building lgpio from source may require SWIG, Python headers and a compiler.
+For a single MCP3008 channel, install the interface and connect PinPilot's **Analog input** to a channel. These packages require the host SDK with `backend.plugins.sdk.gpio_hooks`. For real Pi GPIO, ensure the service user can access GPIO and SPI as needed. Building lgpio from source may require SWIG, Python headers and a compiler.
 
 ## First release
 
@@ -22,15 +21,17 @@ The multi-channel MCP3008 hardware interface ships with PinPilot. These packages
    ```
 
    Back up the key securely. It is local to this checkout and excluded from Git. A new clone will not have the key. To rotate, release PinPilot with the new public key in `backend/plugins/marketplace.py` and update the secret before publishing the next catalog.
-4. Push main. Check **Actions → Validate and publish plugins** and **Releases → Latest**. Each release contains a signed catalog.json and all four archives. Keep the latest release reserved for the catalog. Use **Run workflow** on main to retry.
+4. Push main. Check **Actions → Validate and publish plugins** and **Releases → Latest**. Each release contains a signed catalog.json and all plugin archives. Keep the latest release reserved for the catalog. Use **Run workflow** on main to retry.
 
 Protect main and review changes to build.py, dependencies and workflows before merging. Plugin Python runs with the service account's permissions.
 
 ## Development
 
-Clone PinPilot beside this checkout and set up its Python environment. Run from here.
+Clone PinPilot beside this checkout and set up its Python environment and frontend dependencies (Node.js 22.22+). Set PINPILOT_HOST if the host checkout is elsewhere. The build compiles each Vue panel into its package. Run from here.
 
 ```sh
+npm --prefix ../PinPilot/frontend ci
+../PinPilot/.venv/bin/python -m pip install -r plugins/data_sources/email_client/requirements.txt -r plugins/hardware/mpu6050/requirements.txt
 ../PinPilot/.venv/bin/python -m unittest
 ../PinPilot/.venv/bin/python build.py
 PYTHONPATH=../PinPilot ../PinPilot/.venv/bin/python integration.py

@@ -1,0 +1,129 @@
+{
+  "protocol": 2,
+  "plugin_id": "gpiozero-led_bar_graph",
+  "name": "LED bar graph (5 LEDs)",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "led_bar_graph",
+      "controls": [
+        {
+          "type": "toggle",
+          "action": "on",
+          "off_action": "off",
+          "output": "value",
+          "label": "on",
+          "off_label": "off"
+        }
+      ],
+      "status": {
+        "output": "value",
+        "format": "text",
+        "waiting": "off"
+      },
+      "icon": "▥",
+      "name": "led_bar_graph.name",
+      "category": "hardware",
+      "description": "led_bar_graph.description",
+      "direction": "output",
+      "interface": "gpio",
+      "pin_roles": [
+        "digital",
+        "digital",
+        "digital",
+        "digital",
+        "digital"
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "label": "label.value",
+          "type": "number",
+          "nullable": true
+        }
+      ],
+      "options": [
+        {
+          "name": "pwm",
+          "label": "label.pwm_brightness",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "name": "on",
+          "label": "label.turn_on",
+          "parameters": []
+        },
+        {
+          "name": "off",
+          "label": "label.turn_off",
+          "parameters": []
+        },
+        {
+          "name": "toggle",
+          "label": "label.toggle",
+          "parameters": []
+        },
+        {
+          "name": "_power",
+          "label": "label.set_power",
+          "parameters": [
+            {
+              "name": "enabled",
+              "label": "label.enabled",
+              "type": "boolean",
+              "default": false
+            }
+          ],
+          "hidden": true
+        }
+      ],
+      "terminals": [
+        {
+          "id": "LED1",
+          "label": "LED1",
+          "capability": "digital_write",
+          "optional_capabilities": [
+            "pwm_write"
+          ]
+        },
+        {
+          "id": "LED2",
+          "label": "LED2",
+          "capability": "digital_write",
+          "optional_capabilities": [
+            "pwm_write"
+          ]
+        },
+        {
+          "id": "LED3",
+          "label": "LED3",
+          "capability": "digital_write",
+          "optional_capabilities": [
+            "pwm_write"
+          ]
+        },
+        {
+          "id": "LED4",
+          "label": "LED4",
+          "capability": "digital_write",
+          "optional_capabilities": [
+            "pwm_write"
+          ]
+        },
+        {
+          "id": "LED5",
+          "label": "LED5",
+          "capability": "digital_write",
+          "optional_capabilities": [
+            "pwm_write"
+          ]
+        }
+      ]
+    }
+  ]
+}

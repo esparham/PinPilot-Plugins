@@ -1,0 +1,17 @@
+{
+  "accelerationAxes": "X {0} · Y {1} · Z {2}",
+  "mpu6050.name": "MPU6050",
+  "mpu6050.description": "Dreiachsiger Beschleunigungssensor, Gyroskop und Chip-Temperatursensor am I²C-Bus 1.",
+  "label.7_bit_address": "7-Bit-Adresse",
+  "label.0x68_ad0_low": "0x68 (AD0 Low)",
+  "label.0x69_ad0_high": "0x69 (AD0 High)",
+  "label.acceleration_x": "Beschleunigung X",
+  "label.acceleration_y": "Beschleunigung Y",
+  "label.acceleration_z": "Beschleunigung Z",
+  "label.angular_velocity_x": "Winkelgeschwindigkeit X",
+  "label.angular_velocity_y": "Winkelgeschwindigkeit Y",
+  "label.angular_velocity_z": "Winkelgeschwindigkeit Z",
+  "label.die_temperature": "Chiptemperatur",
+  "label.read_sensor": "Sensor auslesen",
+  "completed_read": "Aktion „Sensor auslesen“ abgeschlossen"
+}

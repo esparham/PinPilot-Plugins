@@ -1,0 +1,15 @@
+{
+  "light": "Hell",
+  "dark": "Dunkel",
+  "light_sensor.name": "Lichtsensor (LDR + RC)",
+  "light_sensor.description": "GPIO Zero LightSensor mit erforderlicher RC-Schaltung aus LDR und Kondensator.",
+  "label.light_level": "Lichtstärke",
+  "label.light_detected": "Licht erkannt",
+  "label.light_threshold": "Lichtschwellenwert",
+  "label.charge_time_limit_seconds": "Maximale Ladezeit (Sekunden)",
+  "label.samples_to_average": "Messwerte zur Mittelung",
+  "label.dark": "Dunkel",
+  "label.light": "Hell",
+  "label.read_sensor": "Sensor auslesen",
+  "completed_read": "Aktion „Sensor auslesen“ abgeschlossen"
+}

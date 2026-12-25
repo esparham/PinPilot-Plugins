@@ -1,0 +1,227 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-ssh",
+  "name": "SSH",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "ssh",
+      "name": {
+        "en": "SSH",
+        "de": "SSH"
+      },
+      "description": {
+        "en": "Run commands via OpenSSH using keys or the service account’s SSH agent and known hosts.",
+        "de": "Führe Befehle über OpenSSH mit Schlüsseln oder dem SSH-Agenten des Dienstkontos und bekannten Hosts aus."
+      },
+      "icon": "❯",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "options": [
+        {
+          "name": "host",
+          "label": {
+            "en": "Hostname or IP address",
+            "de": "Hostname oder IP-Adresse"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "port",
+          "label": {
+            "en": "TCP port",
+            "de": "TCP-Port"
+          },
+          "type": "integer",
+          "default": 22,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "name": "username",
+          "label": {
+            "en": "Username",
+            "de": "Benutzername"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "identity_file",
+          "label": {
+            "en": "Private key file (optional)",
+            "de": "Private Schlüsseldatei (optional)"
+          },
+          "type": "text",
+          "default": "",
+          "help": {
+            "en": "Use an absolute path readable by the PinPilot service account. If deployed as a service, files under /var/lib/pinpilot are accessible.",
+            "de": "Verwende einen absoluten Pfad, den das PinPilot-Dienstkonto lesen kann. Bei Installation als Dienst sind Dateien unter /var/lib/pinpilot zugänglich."
+          }
+        },
+        {
+          "name": "known_hosts_file",
+          "label": {
+            "en": "Known hosts file (optional)",
+            "de": "Known-Hosts-Datei (optional)"
+          },
+          "type": "text",
+          "default": "",
+          "help": {
+            "en": "Use an absolute path readable by the PinPilot service account. If deployed as a service, files under /var/lib/pinpilot are accessible.",
+            "de": "Verwende einen absoluten Pfad, den das PinPilot-Dienstkonto lesen kann. Bei Installation als Dienst sind Dateien unter /var/lib/pinpilot zugänglich."
+          }
+        },
+        {
+          "name": "timeout_seconds",
+          "label": {
+            "en": "Timeout (seconds)",
+            "de": "Zeitlimit (Sekunden)"
+          },
+          "type": "integer",
+          "default": 10,
+          "min": 1,
+          "max": 55
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ok",
+          "label": {
+            "en": "Succeeded",
+            "de": "Erfolgreich"
+          },
+          "type": "boolean"
+        },
+        {
+          "name": "exit_code",
+          "label": {
+            "en": "Exit code",
+            "de": "Exit-Code"
+          },
+          "type": "integer"
+        },
+        {
+          "name": "stdout",
+          "label": {
+            "en": "Standard output",
+            "de": "Standardausgabe"
+          },
+          "type": "text"
+        },
+        {
+          "name": "stderr",
+          "label": {
+            "en": "Standard error",
+            "de": "Fehlerausgabe"
+          },
+          "type": "text"
+        }
+      ],
+      "actions": [
+        {
+          "name": "test_connection",
+          "label": {
+            "en": "Test connection",
+            "de": "Verbindung testen"
+          },
+          "parameters": [],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "exit_code",
+              "label": {
+                "en": "Exit code",
+                "de": "Exit-Code"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "stdout",
+              "label": {
+                "en": "Standard output",
+                "de": "Standardausgabe"
+              },
+              "type": "text"
+            },
+            {
+              "name": "stderr",
+              "label": {
+                "en": "Standard error",
+                "de": "Fehlerausgabe"
+              },
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "execute",
+          "label": {
+            "en": "Execute command",
+            "de": "Befehl ausführen"
+          },
+          "parameters": [
+            {
+              "name": "command",
+              "label": {
+                "en": "Remote command",
+                "de": "Remote-Befehl"
+              },
+              "type": "text",
+              "required": true,
+              "multiline": true
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "exit_code",
+              "label": {
+                "en": "Exit code",
+                "de": "Exit-Code"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "stdout",
+              "label": {
+                "en": "Standard output",
+                "de": "Standardausgabe"
+              },
+              "type": "text"
+            },
+            {
+              "name": "stderr",
+              "label": {
+                "en": "Standard error",
+                "de": "Fehlerausgabe"
+              },
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "timeout_option": "timeout_seconds",
+      "panels": {
+        "source": "index.html"
+      }
+    }
+  ]
+}

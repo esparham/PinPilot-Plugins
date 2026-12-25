@@ -1,0 +1,1181 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-telegram-bot",
+  "name": "Telegram Bot",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "telegram_bot",
+      "name": "Telegram Bot",
+      "icon": "✈",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "description": {
+        "en": "Send messages, photos, and documents, manage bot commands and webhooks, and receive updates from a Telegram bot.",
+        "de": "Sende Nachrichten, Fotos, Dokumente und Standorte, verwalte Bot-Befehle und Webhooks und empfange Nachrichten und Schaltflächenereignisse."
+      },
+      "options": [
+        {
+          "name": "bot_token",
+          "label": {
+            "en": "Bot token",
+            "de": "Bot-Token"
+          },
+          "type": "secret",
+          "required": true,
+          "help": {
+            "en": "Token from @BotFather (e.g. 123456:ABC-DEF...).",
+            "de": "Token von @BotFather."
+          }
+        },
+        {
+          "name": "default_chat_id",
+          "label": {
+            "en": "Default chat ID",
+            "de": "Standard-Chat-ID"
+          },
+          "type": "text",
+          "default": "",
+          "help": {
+            "en": "Optional default chat, group, or channel ID used when actions omit chat_id.",
+            "de": "Optionale Standard-Chat-ID, Gruppen-ID oder Kanal-ID für Aktionen ohne Chat-ID."
+          }
+        },
+        {
+          "name": "allowed_chat_ids",
+          "label": {
+            "en": "Allowed chat IDs",
+            "de": "Erlaubte Chat-IDs"
+          },
+          "type": "text",
+          "default": "",
+          "help": {
+            "en": "Optional comma-separated chat IDs allowed to emit events. Leave blank to allow all.",
+            "de": "Optionale, durch Kommas getrennte Chat-IDs, die Ereignisse auslösen dürfen. Leer erlaubt alle."
+          }
+        },
+        {
+          "name": "poll_interval_seconds",
+          "label": {
+            "en": "Poll interval (seconds)",
+            "de": "Abfrageintervall (Sekunden)"
+          },
+          "type": "integer",
+          "default": 15,
+          "min": 5,
+          "max": 3600,
+          "help": {
+            "en": "How often to check for new Telegram updates.",
+            "de": "Abstand zwischen Abfragen neuer Telegram-Updates."
+          }
+        },
+        {
+          "name": "poll_enabled",
+          "label": {
+            "en": "Poll incoming updates automatically",
+            "de": "Eingehende Updates automatisch abfragen"
+          },
+          "type": "boolean",
+          "default": true,
+          "help": {
+            "en": "Turn off polling when a Telegram webhook is configured.",
+            "de": "Deaktiviere die Abfrage, wenn ein Telegram-Webhook eingerichtet ist."
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "message_received",
+          "label": {
+            "en": "Message received",
+            "de": "Nachricht empfangen"
+          },
+          "payload": [
+            {
+              "name": "update_id",
+              "label": {
+                "en": "Update ID",
+                "de": "Update-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text"
+            },
+            {
+              "name": "from_user",
+              "label": {
+                "en": "From",
+                "de": "Absender"
+              },
+              "type": "text"
+            },
+            {
+              "name": "username",
+              "label": {
+                "en": "Username",
+                "de": "Benutzername"
+              },
+              "type": "text"
+            },
+            {
+              "name": "text",
+              "label": {
+                "en": "Text",
+                "de": "Text"
+              },
+              "type": "text"
+            },
+            {
+              "name": "date",
+              "label": {
+                "en": "Date (Unix)",
+                "de": "Datum (Unix)"
+              },
+              "type": "integer"
+            }
+          ]
+        },
+        {
+          "name": "command_received",
+          "label": {
+            "en": "Command received",
+            "de": "Befehl empfangen"
+          },
+          "payload": [
+            {
+              "name": "command",
+              "label": {
+                "en": "Command",
+                "de": "Befehl"
+              },
+              "type": "text"
+            },
+            {
+              "name": "args",
+              "label": {
+                "en": "Arguments",
+                "de": "Argumente"
+              },
+              "type": "text"
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text"
+            },
+            {
+              "name": "from_user",
+              "label": {
+                "en": "From",
+                "de": "Absender"
+              },
+              "type": "text"
+            },
+            {
+              "name": "username",
+              "label": {
+                "en": "Username",
+                "de": "Benutzername"
+              },
+              "type": "text"
+            },
+            {
+              "name": "text",
+              "label": {
+                "en": "Text",
+                "de": "Text"
+              },
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "button_pressed",
+          "label": {
+            "en": "Inline button pressed",
+            "de": "Inline-Schaltfläche gedrückt"
+          },
+          "payload": [
+            {
+              "name": "callback_query_id",
+              "label": {
+                "en": "Callback query ID",
+                "de": "Callback-Abfrage-ID"
+              },
+              "type": "text"
+            },
+            {
+              "name": "data",
+              "label": {
+                "en": "Button data",
+                "de": "Schaltflächendaten"
+              },
+              "type": "text"
+            },
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text"
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "from_user",
+              "label": {
+                "en": "Sender",
+                "de": "Absender"
+              },
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "send_message",
+          "label": {
+            "en": "Send message",
+            "de": "Nachricht senden"
+          },
+          "parameters": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "text",
+              "label": {
+                "en": "Message text",
+                "de": "Nachrichtentext"
+              },
+              "type": "text",
+              "required": true,
+              "multiline": true
+            },
+            {
+              "name": "parse_mode",
+              "label": {
+                "en": "Parse mode",
+                "de": "Formatierung"
+              },
+              "type": "text",
+              "default": "",
+              "options": [
+                {
+                  "value": "",
+                  "label": {
+                    "en": "Plain text",
+                    "de": "Klartext"
+                  }
+                },
+                {
+                  "value": "HTML",
+                  "label": "HTML"
+                },
+                {
+                  "value": "MarkdownV2",
+                  "label": "MarkdownV2"
+                }
+              ]
+            },
+            {
+              "name": "reply_to_message_id",
+              "label": {
+                "en": "Reply to message ID",
+                "de": "Antwort auf Nachrichten-ID"
+              },
+              "type": "integer",
+              "default": 0
+            },
+            {
+              "name": "disable_notification",
+              "label": {
+                "en": "Silent",
+                "de": "Lautlos"
+              },
+              "type": "boolean",
+              "default": false
+            },
+            {
+              "name": "inline_keyboard",
+              "label": {
+                "en": "Inline keyboard (JSON button rows)",
+                "de": "Inline-Tastatur (JSON-Schaltflächenzeilen)"
+              },
+              "type": "json",
+              "required": false,
+              "help": {
+                "en": "Example: [[{\"text\":\"Turn on\",\"callback_data\":\"on\"}]]",
+                "de": "Beispiel: [[{\"text\":\"Einschalten\",\"callback_data\":\"on\"}]]"
+              }
+            }
+          ],
+          "result": [
+            {
+              "name": "sent",
+              "label": {
+                "en": "Sent",
+                "de": "Gesendet"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "send_photo",
+          "label": {
+            "en": "Send photo",
+            "de": "Foto senden"
+          },
+          "parameters": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "photo",
+              "label": {
+                "en": "Photo URL or file_id",
+                "de": "Foto-URL oder Datei-ID"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "caption",
+              "label": {
+                "en": "Caption",
+                "de": "Bildunterschrift"
+              },
+              "type": "text",
+              "default": "",
+              "multiline": true
+            },
+            {
+              "name": "parse_mode",
+              "label": {
+                "en": "Parse mode",
+                "de": "Formatierung"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "disable_notification",
+              "label": {
+                "en": "Silent",
+                "de": "Lautlos"
+              },
+              "type": "boolean",
+              "default": false
+            }
+          ],
+          "result": [
+            {
+              "name": "sent",
+              "label": {
+                "en": "Sent",
+                "de": "Gesendet"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "send_document",
+          "label": {
+            "en": "Send document",
+            "de": "Dokument senden"
+          },
+          "parameters": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "document",
+              "label": {
+                "en": "Document URL or file_id",
+                "de": "Dokument-URL oder Datei-ID"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "caption",
+              "label": {
+                "en": "Caption",
+                "de": "Bildunterschrift"
+              },
+              "type": "text",
+              "default": "",
+              "multiline": true
+            },
+            {
+              "name": "disable_notification",
+              "label": {
+                "en": "Silent",
+                "de": "Lautlos"
+              },
+              "type": "boolean",
+              "default": false
+            }
+          ],
+          "result": [
+            {
+              "name": "sent",
+              "label": {
+                "en": "Sent",
+                "de": "Gesendet"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "edit_message",
+          "label": {
+            "en": "Edit message",
+            "de": "Nachricht bearbeiten"
+          },
+          "parameters": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "text",
+              "label": {
+                "en": "New text",
+                "de": "Neuer Text"
+              },
+              "type": "text",
+              "required": true,
+              "multiline": true
+            },
+            {
+              "name": "parse_mode",
+              "label": {
+                "en": "Parse mode",
+                "de": "Formatierung"
+              },
+              "type": "text",
+              "default": ""
+            }
+          ],
+          "result": [
+            {
+              "name": "edited",
+              "label": {
+                "en": "Edited",
+                "de": "Bearbeitet"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "delete_message",
+          "label": {
+            "en": "Delete message",
+            "de": "Nachricht löschen"
+          },
+          "parameters": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer",
+              "required": true
+            }
+          ],
+          "result": [
+            {
+              "name": "deleted",
+              "label": {
+                "en": "Deleted",
+                "de": "Gelöscht"
+              },
+              "type": "boolean"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "poll_updates",
+          "label": {
+            "en": "Poll updates",
+            "de": "Updates abrufen"
+          },
+          "parameters": [
+            {
+              "name": "limit",
+              "label": {
+                "en": "Max updates",
+                "de": "Maximale Updates"
+              },
+              "type": "integer",
+              "default": 20,
+              "min": 1,
+              "max": 100
+            }
+          ],
+          "result": [
+            {
+              "name": "messages",
+              "label": {
+                "en": "Messages",
+                "de": "Nachrichten"
+              },
+              "type": "array"
+            },
+            {
+              "name": "count",
+              "label": {
+                "en": "New messages",
+                "de": "Neue Nachrichten"
+              },
+              "type": "integer"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "get_chat",
+          "label": {
+            "en": "Get chat info",
+            "de": "Chat-Informationen abrufen"
+          },
+          "parameters": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text",
+              "default": ""
+            }
+          ],
+          "result": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text"
+            },
+            {
+              "name": "type",
+              "label": {
+                "en": "Type",
+                "de": "Typ"
+              },
+              "type": "text"
+            },
+            {
+              "name": "title",
+              "label": {
+                "en": "Title",
+                "de": "Titel"
+              },
+              "type": "text"
+            },
+            {
+              "name": "username",
+              "label": {
+                "en": "Username",
+                "de": "Benutzername"
+              },
+              "type": "text"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "get_my_commands",
+          "label": {
+            "en": "Get bot commands",
+            "de": "Bot-Befehle abrufen"
+          },
+          "result": [
+            {
+              "name": "commands",
+              "label": {
+                "en": "Commands",
+                "de": "Befehle"
+              },
+              "type": "array",
+              "workflow_only": true
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "set_my_commands",
+          "label": {
+            "en": "Set bot commands",
+            "de": "Bot-Befehle setzen"
+          },
+          "parameters": [
+            {
+              "name": "commands",
+              "label": {
+                "en": "Commands (JSON array)",
+                "de": "Befehle (JSON-Array)"
+              },
+              "type": "text",
+              "required": true,
+              "multiline": true
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Updated",
+                "de": "Aktualisiert"
+              },
+              "type": "boolean"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "get_webhook_info",
+          "label": {
+            "en": "Get webhook info",
+            "de": "Webhook-Informationen abrufen"
+          },
+          "result": [
+            {
+              "name": "url",
+              "label": {
+                "en": "Webhook URL",
+                "de": "Webhook-URL"
+              },
+              "type": "text"
+            },
+            {
+              "name": "pending_update_count",
+              "label": {
+                "en": "Pending updates",
+                "de": "Ausstehende Updates"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "last_error_message",
+              "label": {
+                "en": "Last error",
+                "de": "Letzter Fehler"
+              },
+              "type": "text"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "set_webhook",
+          "label": {
+            "en": "Set webhook",
+            "de": "Webhook setzen"
+          },
+          "parameters": [
+            {
+              "name": "url",
+              "label": {
+                "en": "HTTPS Webhook URL",
+                "de": "HTTPS-Webhook-URL"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "secret_token",
+              "label": {
+                "en": "Secret token",
+                "de": "Geheimer Token"
+              },
+              "type": "secret",
+              "required": false
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Configured",
+                "de": "Konfiguriert"
+              },
+              "type": "boolean"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "delete_webhook",
+          "label": {
+            "en": "Delete webhook",
+            "de": "Webhook löschen"
+          },
+          "parameters": [
+            {
+              "name": "drop_pending_updates",
+              "label": {
+                "en": "Drop pending updates",
+                "de": "Ausstehende Updates verwerfen"
+              },
+              "type": "boolean",
+              "default": false
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Deleted",
+                "de": "Gelöscht"
+              },
+              "type": "boolean"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "get_me",
+          "label": {
+            "en": "Get bot info",
+            "de": "Bot-Informationen abrufen"
+          },
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Connected",
+                "de": "Verbunden"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "bot_id",
+              "label": {
+                "en": "Bot ID",
+                "de": "Bot-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "username",
+              "label": {
+                "en": "Username",
+                "de": "Benutzername"
+              },
+              "type": "text"
+            },
+            {
+              "name": "first_name",
+              "label": {
+                "en": "First name",
+                "de": "Vorname"
+              },
+              "type": "text"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "test_connection",
+          "label": {
+            "en": "Test connection",
+            "de": "Verbindung testen"
+          },
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Connected",
+                "de": "Verbunden"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "username",
+              "label": {
+                "en": "Username",
+                "de": "Benutzername"
+              },
+              "type": "text"
+            },
+            {
+              "name": "first_name",
+              "label": {
+                "en": "First name",
+                "de": "Vorname"
+              },
+              "type": "text"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "send_location",
+          "label": {
+            "en": "Send location",
+            "de": "Standort senden"
+          },
+          "parameters": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "latitude",
+              "label": {
+                "en": "Latitude",
+                "de": "Breitengrad"
+              },
+              "type": "number",
+              "min": -90,
+              "max": 90
+            },
+            {
+              "name": "longitude",
+              "label": {
+                "en": "Longitude",
+                "de": "Längengrad"
+              },
+              "type": "number",
+              "min": -180,
+              "max": 180
+            }
+          ],
+          "result": [
+            {
+              "name": "sent",
+              "label": {
+                "en": "Sent",
+                "de": "Gesendet"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "message_id",
+              "label": {
+                "en": "Message ID",
+                "de": "Nachrichten-ID"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "send_chat_action",
+          "label": {
+            "en": "Send typing or chat action",
+            "de": "Tipp- oder Chat-Aktion senden"
+          },
+          "parameters": [
+            {
+              "name": "chat_id",
+              "label": {
+                "en": "Chat ID",
+                "de": "Chat-ID"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "action",
+              "label": {
+                "en": "Chat action",
+                "de": "Chat-Aktion"
+              },
+              "type": "text",
+              "default": "typing",
+              "options": [
+                {
+                  "value": "typing",
+                  "label": "typing"
+                },
+                {
+                  "value": "upload_photo",
+                  "label": "upload_photo"
+                },
+                {
+                  "value": "upload_document",
+                  "label": "upload_document"
+                },
+                {
+                  "value": "record_video",
+                  "label": "record_video"
+                },
+                {
+                  "value": "record_voice",
+                  "label": "record_voice"
+                },
+                {
+                  "value": "upload_voice",
+                  "label": "upload_voice"
+                },
+                {
+                  "value": "find_location",
+                  "label": "find_location"
+                }
+              ]
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            }
+          ],
+          "timeout_seconds": 25
+        },
+        {
+          "name": "answer_callback",
+          "label": {
+            "en": "Answer button press",
+            "de": "Schaltflächendruck beantworten"
+          },
+          "parameters": [
+            {
+              "name": "callback_query_id",
+              "label": {
+                "en": "Callback query ID",
+                "de": "Callback-Abfrage-ID"
+              },
+              "type": "text"
+            },
+            {
+              "name": "text",
+              "label": {
+                "en": "Notification text",
+                "de": "Benachrichtigungstext"
+              },
+              "type": "text",
+              "default": "",
+              "multiline": true
+            },
+            {
+              "name": "show_alert",
+              "label": {
+                "en": "Show alert",
+                "de": "Warnung anzeigen"
+              },
+              "type": "boolean",
+              "default": false
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            }
+          ],
+          "timeout_seconds": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "last_message",
+          "label": {
+            "en": "Latest message",
+            "de": "Letzte Nachricht"
+          },
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "last_chat_id",
+          "label": {
+            "en": "Latest chat ID",
+            "de": "Letzte Chat-ID"
+          },
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "last_from",
+          "label": {
+            "en": "Latest sender",
+            "de": "Letzter Absender"
+          },
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "new_count",
+          "label": {
+            "en": "New messages",
+            "de": "Neue Nachrichten"
+          },
+          "type": "integer"
+        }
+      ],
+      "panels": {
+        "source": "index.html"
+      }
+    }
+  ]
+}

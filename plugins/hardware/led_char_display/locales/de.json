@@ -1,0 +1,10 @@
+{
+  "off": "Aus",
+  "led_char_display.name": "Siebensegmentanzeige",
+  "led_char_display.description": "Sieben Segmentanschlüsse plus Dezimalpunkt.",
+  "label.value": "Wert",
+  "label.active_high": "Aktiv bei High",
+  "help.active_high": "Aktivieren für gemeinsame Kathode, deaktivieren für gemeinsame Anode.",
+  "label.display_character": "Zeichen anzeigen",
+  "label.character": "Zeichen"
+}

@@ -1,0 +1,166 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-mpu6050",
+  "name": "MPU6050",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "mpu6050",
+      "name": "mpu6050.name",
+      "category": "hardware",
+      "description": "mpu6050.description",
+      "direction": "sensor",
+      "interface": "i2c",
+      "icon": "∿",
+      "pin_roles": [
+        "i2c_sda",
+        "i2c_scl"
+      ],
+      "pin_constraints": {
+        "fixed_bcm": [
+          2,
+          3
+        ]
+      },
+      "controls": [
+        {
+          "action": "read"
+        }
+      ],
+      "status": {
+        "outputs": [
+          "accel_x_g",
+          "accel_y_g",
+          "accel_z_g"
+        ],
+        "message": "accelerationAxes"
+      },
+      "options": [
+        {
+          "name": "address",
+          "label": "label.7_bit_address",
+          "type": "integer",
+          "default": 104,
+          "options": [
+            {
+              "value": 104,
+              "label": "label.0x68_ad0_low"
+            },
+            {
+              "value": 105,
+              "label": "label.0x69_ad0_high"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "accel_x_g",
+          "label": "label.acceleration_x",
+          "type": "number",
+          "unit": "g"
+        },
+        {
+          "name": "accel_y_g",
+          "label": "label.acceleration_y",
+          "type": "number",
+          "unit": "g"
+        },
+        {
+          "name": "accel_z_g",
+          "label": "label.acceleration_z",
+          "type": "number",
+          "unit": "g"
+        },
+        {
+          "name": "gyro_x_dps",
+          "label": "label.angular_velocity_x",
+          "type": "number",
+          "unit": "°/s"
+        },
+        {
+          "name": "gyro_y_dps",
+          "label": "label.angular_velocity_y",
+          "type": "number",
+          "unit": "°/s"
+        },
+        {
+          "name": "gyro_z_dps",
+          "label": "label.angular_velocity_z",
+          "type": "number",
+          "unit": "°/s"
+        },
+        {
+          "name": "temperature_c",
+          "label": "label.die_temperature",
+          "type": "number",
+          "unit": "°C"
+        }
+      ],
+      "actions": [
+        {
+          "name": "read",
+          "label": "label.read_sensor",
+          "sample_interval_ms": 1000,
+          "result": [
+            {
+              "name": "accel_x_g",
+              "label": "label.acceleration_x",
+              "type": "number",
+              "unit": "g"
+            },
+            {
+              "name": "accel_y_g",
+              "label": "label.acceleration_y",
+              "type": "number",
+              "unit": "g"
+            },
+            {
+              "name": "accel_z_g",
+              "label": "label.acceleration_z",
+              "type": "number",
+              "unit": "g"
+            },
+            {
+              "name": "gyro_x_dps",
+              "label": "label.angular_velocity_x",
+              "type": "number",
+              "unit": "°/s"
+            },
+            {
+              "name": "gyro_y_dps",
+              "label": "label.angular_velocity_y",
+              "type": "number",
+              "unit": "°/s"
+            },
+            {
+              "name": "gyro_z_dps",
+              "label": "label.angular_velocity_z",
+              "type": "number",
+              "unit": "°/s"
+            },
+            {
+              "name": "temperature_c",
+              "label": "label.die_temperature",
+              "type": "number",
+              "unit": "°C"
+            }
+          ]
+        }
+      ],
+      "terminals": [
+        {
+          "id": "SDA",
+          "label": "SDA",
+          "capability": "i2c_transfer"
+        },
+        {
+          "id": "SCL",
+          "label": "SCL",
+          "capability": "i2c_transfer"
+        }
+      ]
+    }
+  ]
+}

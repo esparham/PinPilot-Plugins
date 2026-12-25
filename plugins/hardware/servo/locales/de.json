@@ -1,0 +1,19 @@
+{
+  "positionValue": "Position {0}",
+  "servo.name": "Servo",
+  "servo.description": "Servosignalausgang. Verwende eine separate Motorversorgung.",
+  "label.value": "Wert",
+  "label.minimum_pulse_width_seconds": "Minimale Pulsbreite (Sekunden)",
+  "label.maximum_pulse_width_seconds": "Maximale Pulsbreite (Sekunden)",
+  "label.step_up": "Schritt erhöhen",
+  "label.step_down": "Schritt verringern",
+  "label.move_to_minimum": "Zum Minimum bewegen",
+  "label.move_to_middle": "Zur Mitte bewegen",
+  "label.move_to_maximum": "Zum Maximum bewegen",
+  "label.set_position": "Position einstellen",
+  "label.position_1_to_1": "Position (−1 bis 1)",
+  "label.minimum_angle": "Mindestwinkel",
+  "label.maximum_angle": "Maximalwinkel",
+  "label.angle": "Winkel (°)",
+  "label.set_angle": "Winkel einstellen"
+}

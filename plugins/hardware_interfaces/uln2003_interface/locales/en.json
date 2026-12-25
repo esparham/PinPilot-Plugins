@@ -1,0 +1,22 @@
+{
+  "uln2003_interface.name": "ULN2003 stepper motor driver",
+  "uln2003_interface.description": "Four low-side motor coil outputs for a unipolar stepper such as the 28BYJ-48. Connect motor common to its rated supply and share ground with the Pi.",
+  "label.read_current_state": "Read current state",
+  "label.last_commanded_outputs": "Last commanded outputs",
+  "unipolar_stepper.name": "Unipolar stepper motor",
+  "unipolar_stepper.description": "Four-phase half-step control through a compatible motor driver. Map coils in their physical sequence. Position is a commanded relative step count.",
+  "label.half_step_delay_ms": "Half-step delay (ms)",
+  "label.hold_torque_after_movement": "Hold torque after movement",
+  "label.commanded_position_half_steps": "Commanded position (half-steps)",
+  "label.move_half_steps": "Move half-steps",
+  "label.steps_negative_reverses_direction": "Steps (negative reverses direction)",
+  "label.release_coils": "Release coils",
+  "label.motor_common": "Motor common (+)",
+  "label.coil_1": "Coil 1",
+  "label.coil_2": "Coil 2",
+  "label.coil_3": "Coil 3",
+  "label.coil_4": "Coil 4",
+  "label.movement_completed": "Stepper movement completed",
+  "label.position": "Position",
+  "label.steps": "Steps"
+}

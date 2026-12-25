@@ -1,0 +1,396 @@
+{
+  "protocol": 2,
+  "plugin_id": "pca9685-interface",
+  "name": "PCA9685 PWM interface",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "pca9685_interface",
+      "name": "pca9685_interface.name",
+      "category": "hardware",
+      "direction": "bus",
+      "interface": "i2c",
+      "description": "pca9685_interface.description",
+      "events": [
+        {
+          "name": "channel_changed",
+          "label": "label.channel_changed",
+          "payload": [
+            {"name": "pin", "label": "label.pin", "type": "string", "required": true},
+            {"name": "previous", "label": "label.previous", "type": "number", "required": true},
+            {"name": "value", "label": "label.value", "type": "number", "required": true}
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "__read_state",
+          "label": "label.read_current_state",
+          "inspection_only": true,
+          "result": [
+            {"name": "configured_frequency_hz", "label": "label.configured_frequency_hz", "type": "integer", "required": true},
+            {"name": "last_written_duty_cycles", "label": "label.last_written_duty_cycles_0_1", "type": "object", "required": true}
+          ]
+        }
+      ],
+      "hardware_interface": {
+        "pin_state": true,
+        "layout": "dual_inline",
+        "pins": [
+          {
+            "id": "A0",
+            "label": "A0",
+            "position": 1,
+            "role": "control"
+          },
+          {
+            "id": "A1",
+            "label": "A1",
+            "position": 2,
+            "role": "control"
+          },
+          {
+            "id": "A2",
+            "label": "A2",
+            "position": 3,
+            "role": "control"
+          },
+          {
+            "id": "A3",
+            "label": "A3",
+            "position": 4,
+            "role": "control"
+          },
+          {
+            "id": "A4",
+            "label": "A4",
+            "position": 5,
+            "role": "control"
+          },
+          {
+            "id": "LED0",
+            "label": "LED0",
+            "position": 6,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED1",
+            "label": "LED1",
+            "position": 7,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED2",
+            "label": "LED2",
+            "position": 8,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED3",
+            "label": "LED3",
+            "position": 9,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED4",
+            "label": "LED4",
+            "position": 10,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED5",
+            "label": "LED5",
+            "position": 11,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED6",
+            "label": "LED6",
+            "position": 12,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED7",
+            "label": "LED7",
+            "position": 13,
+            "role": "pwm_write"
+          },
+          {
+            "id": "VSS",
+            "label": "VSS",
+            "position": 14,
+            "role": "ground"
+          },
+          {
+            "id": "LED8",
+            "label": "LED8",
+            "position": 15,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED9",
+            "label": "LED9",
+            "position": 16,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED10",
+            "label": "LED10",
+            "position": 17,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED11",
+            "label": "LED11",
+            "position": 18,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED12",
+            "label": "LED12",
+            "position": 19,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED13",
+            "label": "LED13",
+            "position": 20,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED14",
+            "label": "LED14",
+            "position": 21,
+            "role": "pwm_write"
+          },
+          {
+            "id": "LED15",
+            "label": "LED15",
+            "position": 22,
+            "role": "pwm_write"
+          },
+          {
+            "id": "OE",
+            "label": "OE",
+            "position": 23,
+            "role": "control"
+          },
+          {
+            "id": "A5",
+            "label": "A5",
+            "position": 24,
+            "role": "control"
+          },
+          {
+            "id": "EXTCLK",
+            "label": "EXTCLK",
+            "position": 25,
+            "role": "control"
+          },
+          {
+            "id": "SCL",
+            "label": "SCL",
+            "position": 26,
+            "role": "signal"
+          },
+          {
+            "id": "SDA",
+            "label": "SDA",
+            "position": 27,
+            "role": "signal"
+          },
+          {
+            "id": "VDD",
+            "label": "VDD",
+            "position": 28,
+            "role": "power"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "LED0",
+            "pin": "LED0",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED1",
+            "pin": "LED1",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED2",
+            "pin": "LED2",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED3",
+            "pin": "LED3",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED4",
+            "pin": "LED4",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED5",
+            "pin": "LED5",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED6",
+            "pin": "LED6",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED7",
+            "pin": "LED7",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED8",
+            "pin": "LED8",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED9",
+            "pin": "LED9",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED10",
+            "pin": "LED10",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED11",
+            "pin": "LED11",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED12",
+            "pin": "LED12",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED13",
+            "pin": "LED13",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED14",
+            "pin": "LED14",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          },
+          {
+            "id": "LED15",
+            "pin": "LED15",
+            "capabilities": [
+              "digital_write",
+              "pwm_write",
+              "servo_write"
+            ]
+          }
+        ],
+        "upstream": [
+          "SDA",
+          "SCL"
+        ],
+        "upstream_resource": 0
+      },
+      "terminals": [
+        {
+          "id": "SDA",
+          "label": "SDA",
+          "pin": "SDA",
+          "capability": "i2c_write"
+        },
+        {
+          "id": "SCL",
+          "label": "SCL",
+          "pin": "SCL",
+          "capability": "i2c_write"
+        }
+      ],
+      "options": [
+        {
+          "name": "address",
+          "label": "label.i_c_address_decimal",
+          "type": "integer",
+          "default": 64,
+          "min": 64,
+          "max": 119
+        },
+        {
+          "name": "frequency",
+          "label": "label.pwm_frequency_hz",
+          "type": "integer",
+          "default": 200,
+          "min": 24,
+          "max": 1526
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mcp3008_interface.name": "MCP3008 hardware interface",
+  "mcp3008_interface.description": "Eight analog inputs on SPI0. GPIO10 → DIN, GPIO9 → DOUT, GPIO11 → CLK, and GPIO8 or GPIO7 → CS.",
+  "label.read_current_state": "Read current state",
+  "label.analog_input_levels_0_1": "Analog input levels (0–1)",
+  "label.chip_select": "Chip select",
+  "label.above_threshold": "Analog input above shared threshold",
+  "label.below_threshold": "Analog input below shared threshold",
+  "label.pin": "Pin",
+  "label.threshold": "Shared analog threshold (0–1)",
+  "label.value": "Value",
+  "label.shared_threshold_help": "Used by shared threshold events. Choose Sensor threshold in a workflow for independent settings."
+}

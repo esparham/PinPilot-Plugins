@@ -1,0 +1,493 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-serial-usb",
+  "name": "Serial / USB",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "serial_usb",
+      "name": {
+        "en": "Serial / USB",
+        "de": "Seriell / USB"
+      },
+      "description": {
+        "en": "List serial ports and read or write UTF-8 and binary data over USB or UART.",
+        "de": "Liste serielle Anschlüsse auf und lies oder schreibe UTF-8- und Binärdaten über USB oder UART."
+      },
+      "icon": "⇄",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "options": [
+        {
+          "name": "port",
+          "label": {
+            "en": "Serial device path",
+            "de": "Serieller Gerätepfad"
+          },
+          "type": "text",
+          "default": "/dev/ttyUSB0"
+        },
+        {
+          "name": "baud_rate",
+          "label": {
+            "en": "Baud rate",
+            "de": "Baudrate"
+          },
+          "type": "integer",
+          "default": 115200,
+          "min": 50,
+          "max": 4000000
+        },
+        {
+          "name": "data_bits",
+          "label": {
+            "en": "Data bits",
+            "de": "Datenbits"
+          },
+          "type": "integer",
+          "default": 8,
+          "options": [
+            {
+              "value": 7,
+              "label": "7"
+            },
+            {
+              "value": 8,
+              "label": "8"
+            },
+            {
+              "value": 5,
+              "label": "5"
+            },
+            {
+              "value": 6,
+              "label": "6"
+            }
+          ]
+        },
+        {
+          "name": "parity",
+          "label": {
+            "en": "Parity",
+            "de": "Parität"
+          },
+          "type": "text",
+          "default": "N",
+          "options": [
+            {
+              "value": "N",
+              "label": {
+                "en": "None",
+                "de": "Keine"
+              }
+            },
+            {
+              "value": "E",
+              "label": {
+                "en": "Even",
+                "de": "Gerade"
+              }
+            },
+            {
+              "value": "O",
+              "label": {
+                "en": "Odd",
+                "de": "Ungerade"
+              }
+            },
+            {
+              "value": "M",
+              "label": {
+                "en": "Mark",
+                "de": "Mark"
+              }
+            },
+            {
+              "value": "S",
+              "label": {
+                "en": "Space",
+                "de": "Space"
+              }
+            }
+          ]
+        },
+        {
+          "name": "stop_bits",
+          "label": {
+            "en": "Stop bits",
+            "de": "Stoppbits"
+          },
+          "type": "number",
+          "default": 1,
+          "options": [
+            {
+              "value": 1,
+              "label": "1"
+            },
+            {
+              "value": 1.5,
+              "label": "1.5"
+            },
+            {
+              "value": 2,
+              "label": "2"
+            }
+          ]
+        },
+        {
+          "name": "flow_control",
+          "label": {
+            "en": "Flow control",
+            "de": "Flusssteuerung"
+          },
+          "type": "text",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": {
+                "en": "None",
+                "de": "Keine"
+              }
+            },
+            {
+              "value": "rtscts",
+              "label": "RTS/CTS"
+            },
+            {
+              "value": "xonxoff",
+              "label": "XON/XOFF"
+            }
+          ]
+        },
+        {
+          "name": "timeout_seconds",
+          "label": {
+            "en": "Timeout (seconds)",
+            "de": "Zeitlimit (Sekunden)"
+          },
+          "type": "integer",
+          "default": 2,
+          "min": 1,
+          "max": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "connected",
+          "label": {
+            "en": "Connected",
+            "de": "Verbunden"
+          },
+          "type": "boolean"
+        },
+        {
+          "name": "text",
+          "label": {
+            "en": "Received text",
+            "de": "Empfangener Text"
+          },
+          "type": "text"
+        },
+        {
+          "name": "hex",
+          "label": {
+            "en": "Received hex",
+            "de": "Empfangene Hex-Daten"
+          },
+          "type": "text"
+        },
+        {
+          "name": "bytes_read",
+          "label": {
+            "en": "Bytes read",
+            "de": "Gelesene Bytes"
+          },
+          "type": "integer"
+        },
+        {
+          "name": "written",
+          "label": {
+            "en": "Bytes written",
+            "de": "Geschriebene Bytes"
+          },
+          "type": "integer"
+        }
+      ],
+      "actions": [
+        {
+          "name": "list_ports",
+          "label": {
+            "en": "List ports",
+            "de": "Anschlüsse auflisten"
+          },
+          "parameters": [],
+          "result": [
+            {
+              "name": "ports",
+              "label": {
+                "en": "Ports",
+                "de": "Anschlüsse"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        {
+          "name": "read",
+          "label": {
+            "en": "Read bytes",
+            "de": "Bytes lesen"
+          },
+          "parameters": [
+            {
+              "name": "max_bytes",
+              "label": {
+                "en": "Maximum bytes",
+                "de": "Maximale Bytes"
+              },
+              "type": "integer",
+              "default": 256,
+              "min": 1,
+              "max": 65536
+            }
+          ],
+          "result": [
+            {
+              "name": "text",
+              "label": {
+                "en": "Received text",
+                "de": "Empfangener Text"
+              },
+              "type": "text"
+            },
+            {
+              "name": "hex",
+              "label": {
+                "en": "Received hex",
+                "de": "Empfangene Hex-Daten"
+              },
+              "type": "text"
+            },
+            {
+              "name": "bytes_read",
+              "label": {
+                "en": "Bytes read",
+                "de": "Gelesene Bytes"
+              },
+              "type": "integer"
+            }
+          ]
+        },
+        {
+          "name": "write",
+          "label": {
+            "en": "Write bytes",
+            "de": "Bytes schreiben"
+          },
+          "parameters": [
+            {
+              "name": "data",
+              "label": {
+                "en": "Data to send",
+                "de": "Zu sendende Daten"
+              },
+              "type": "text",
+              "required": true,
+              "multiline": true
+            },
+            {
+              "name": "encoding",
+              "label": {
+                "en": "Data format",
+                "de": "Datenformat"
+              },
+              "type": "text",
+              "default": "text",
+              "options": [
+                {
+                  "value": "text",
+                  "label": "UTF-8"
+                },
+                {
+                  "value": "hex",
+                  "label": "Hex"
+                }
+              ]
+            },
+            {
+              "name": "line_ending",
+              "label": {
+                "en": "Append line ending (text)",
+                "de": "Zeilenende anhängen (Text)"
+              },
+              "type": "text",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": {
+                    "en": "None",
+                    "de": "Keine"
+                  }
+                },
+                {
+                  "value": "lf",
+                  "label": "LF"
+                },
+                {
+                  "value": "crlf",
+                  "label": "CRLF"
+                },
+                {
+                  "value": "cr",
+                  "label": "CR"
+                }
+              ]
+            }
+          ],
+          "result": [
+            {
+              "name": "written",
+              "label": {
+                "en": "Bytes written",
+                "de": "Geschriebene Bytes"
+              },
+              "type": "integer"
+            }
+          ]
+        },
+        {
+          "name": "exchange",
+          "label": {
+            "en": "Write and read",
+            "de": "Schreiben und lesen"
+          },
+          "parameters": [
+            {
+              "name": "data",
+              "label": {
+                "en": "Data to send",
+                "de": "Zu sendende Daten"
+              },
+              "type": "text",
+              "required": true,
+              "multiline": true
+            },
+            {
+              "name": "encoding",
+              "label": {
+                "en": "Data format",
+                "de": "Datenformat"
+              },
+              "type": "text",
+              "default": "text",
+              "options": [
+                {
+                  "value": "text",
+                  "label": "UTF-8"
+                },
+                {
+                  "value": "hex",
+                  "label": "Hex"
+                }
+              ]
+            },
+            {
+              "name": "max_bytes",
+              "label": {
+                "en": "Maximum bytes",
+                "de": "Maximale Bytes"
+              },
+              "type": "integer",
+              "default": 256,
+              "min": 1,
+              "max": 65536
+            },
+            {
+              "name": "line_ending",
+              "label": {
+                "en": "Append line ending (text)",
+                "de": "Zeilenende anhängen (Text)"
+              },
+              "type": "text",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": {
+                    "en": "None",
+                    "de": "Keine"
+                  }
+                },
+                {
+                  "value": "lf",
+                  "label": "LF"
+                },
+                {
+                  "value": "crlf",
+                  "label": "CRLF"
+                },
+                {
+                  "value": "cr",
+                  "label": "CR"
+                }
+              ]
+            }
+          ],
+          "result": [
+            {
+              "name": "text",
+              "label": {
+                "en": "Received text",
+                "de": "Empfangener Text"
+              },
+              "type": "text"
+            },
+            {
+              "name": "hex",
+              "label": {
+                "en": "Received hex",
+                "de": "Empfangene Hex-Daten"
+              },
+              "type": "text"
+            },
+            {
+              "name": "bytes_read",
+              "label": {
+                "en": "Bytes read",
+                "de": "Gelesene Bytes"
+              },
+              "type": "integer"
+            }
+          ],
+          "timeout_seconds": 45
+        },
+        {
+          "name": "disconnect",
+          "label": {
+            "en": "Disconnect",
+            "de": "Trennen"
+          },
+          "parameters": [],
+          "result": [
+            {
+              "name": "connected",
+              "label": {
+                "en": "Connected",
+                "de": "Verbunden"
+              },
+              "type": "boolean"
+            }
+          ]
+        }
+      ],
+      "timeout_option": "timeout_seconds",
+      "panels": {
+        "source": "index.html"
+      }
+    }
+  ]
+}

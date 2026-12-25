@@ -1,0 +1,13 @@
+{
+  "on": "On",
+  "off": "Off",
+  "led_board.name": "LEDBoard (5 LEDs)",
+  "led_board.description": "GPIO Zero LEDBoard with PWM brightness support.",
+  "label.value": "Value",
+  "label.pwm_brightness": "PWM brightness",
+  "label.turn_on": "Turn on",
+  "label.turn_off": "Turn off",
+  "label.toggle": "Toggle",
+  "label.set_power": "Set power",
+  "label.enabled": "Enabled"
+}

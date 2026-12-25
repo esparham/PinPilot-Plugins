@@ -1,0 +1,17 @@
+{
+  "accelerationAxes": "X {0} · Y {1} · Z {2}",
+  "mpu6050.name": "MPU6050",
+  "mpu6050.description": "Three-axis accelerometer, gyroscope, and die temperature sensor on I²C bus 1.",
+  "label.7_bit_address": "7-bit address",
+  "label.0x68_ad0_low": "0x68 (AD0 low)",
+  "label.0x69_ad0_high": "0x69 (AD0 high)",
+  "label.acceleration_x": "Acceleration X",
+  "label.acceleration_y": "Acceleration Y",
+  "label.acceleration_z": "Acceleration Z",
+  "label.angular_velocity_x": "Angular velocity X",
+  "label.angular_velocity_y": "Angular velocity Y",
+  "label.angular_velocity_z": "Angular velocity Z",
+  "label.die_temperature": "Die temperature",
+  "label.read_sensor": "Read sensor",
+  "completed_read": "Read sensor completed"
+}

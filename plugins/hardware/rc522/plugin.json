@@ -1,0 +1,343 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-rc522",
+  "name": "RC522 RFID reader",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "rc522",
+      "status": {
+        "output": "uid",
+        "waiting": "waitingForTag"
+      },
+      "icon": "◉",
+      "name": "rc522.name",
+      "category": "hardware",
+      "description": "rc522.description",
+      "direction": "sensor",
+      "interface": "spi",
+      "pin_roles": [
+        "spi_mosi",
+        "spi_miso",
+        "spi_sclk",
+        "spi_ce0",
+        "digital"
+      ],
+      "pin_constraints": {
+        "fixed_bcm": [
+          10,
+          9,
+          11,
+          8,
+          25
+        ]
+      },
+      "options": [
+        {
+          "name": "key",
+          "label": "label.mifare_classic_key_12_hex_digits",
+          "type": "secret",
+          "help": "help.mifare_key"
+        },
+        {
+          "name": "key_type",
+          "label": "label.mifare_classic_key_type",
+          "type": "text",
+          "default": "A",
+          "options": [
+            {
+              "value": "A",
+              "label": "label.key_a"
+            },
+            {
+              "value": "B",
+              "label": "label.key_b"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "uid",
+          "label": "label.tag_uid",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "events": [
+        {
+          "name": "tag_scanned",
+          "label": "label.tag_scanned",
+          "payload": [
+            {
+              "name": "uid",
+              "label": "label.tag_uid",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "scan_tag",
+          "label": "label.scan_tag",
+          "sample_interval_ms": 200,
+          "result": [
+            {
+              "name": "uid",
+              "label": "label.tag_uid",
+              "type": "text",
+              "nullable": true
+            }
+          ]
+        },
+        {
+          "name": "read_blocks",
+          "label": "label.read_data_blocks",
+          "parameters": [
+            {
+              "name": "uid",
+              "label": "label.tag_uid",
+              "type": "text"
+            },
+            {
+              "name": "block",
+              "label": "label.first_data_block",
+              "type": "integer",
+              "default": 1,
+              "min": 1,
+              "max": 254
+            },
+            {
+              "name": "count",
+              "label": "label.data_block_count",
+              "type": "integer",
+              "default": 1,
+              "min": 1,
+              "max": 215
+            }
+          ],
+          "result": [
+            {
+              "name": "uid",
+              "label": "label.tag_uid",
+              "type": "text"
+            },
+            {
+              "name": "blocks",
+              "label": "label.blocks_read",
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "data_hex",
+              "label": "label.data_hex",
+              "type": "text"
+            },
+            { "name": "text", "label": "label.text_utf_8", "type": "text", "nullable": true }
+          ]
+        },
+        {
+          "name": "write_blocks",
+          "label": "label.write_data_blocks",
+          "parameters": [
+            {
+              "name": "uid",
+              "label": "label.tag_uid",
+              "type": "text"
+            },
+            {
+              "name": "block",
+              "label": "label.first_data_block",
+              "type": "integer",
+              "default": 1,
+              "min": 1,
+              "max": 254
+            },
+            {
+              "name": "text",
+              "label": "label.text_utf_8",
+              "type": "text",
+              "required": false,
+              "help": "help.block_text"
+            },
+            {
+              "name": "data_hex",
+              "label": "label.data_hex",
+              "type": "text",
+              "required": false,
+              "help": "help.block_hex"
+            }
+          ],
+          "result": [
+            {
+              "name": "uid",
+              "label": "label.tag_uid",
+              "type": "text"
+            },
+            {
+              "name": "blocks",
+              "label": "label.blocks_written",
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "data_hex",
+              "label": "label.data_hex",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "read_presented_blocks",
+          "label": "label.read_from_presented_tag",
+          "parameters": [
+            { "name": "block", "label": "label.first_data_block", "type": "integer", "default": 1, "min": 1, "max": 254 },
+            { "name": "count", "label": "label.data_block_count", "type": "integer", "default": 1, "min": 1, "max": 215 }
+          ],
+          "result": [
+            { "name": "uid", "label": "label.tag_uid", "type": "text" },
+            { "name": "blocks", "label": "label.blocks_read", "type": "array", "items": { "type": "integer" } },
+            { "name": "data_hex", "label": "label.data_hex", "type": "text" },
+            { "name": "text", "label": "label.text_utf_8", "type": "text", "nullable": true }
+          ]
+        },
+        {
+          "name": "write_presented_blocks",
+          "label": "label.write_to_presented_tag",
+          "parameters": [
+            { "name": "block", "label": "label.first_data_block", "type": "integer", "default": 1, "min": 1, "max": 254 },
+            { "name": "text", "label": "label.text_utf_8", "type": "text", "required": false, "help": "help.block_text" },
+            { "name": "data_hex", "label": "label.data_hex", "type": "text", "required": false, "help": "help.block_hex" }
+          ],
+          "result": [
+            { "name": "uid", "label": "label.tag_uid", "type": "text" },
+            { "name": "blocks", "label": "label.blocks_written", "type": "array", "items": { "type": "integer" } },
+            { "name": "data_hex", "label": "label.data_hex", "type": "text" }
+          ]
+        },
+        {
+          "name": "clear_blocks",
+          "label": "label.clear_data_blocks",
+          "parameters": [
+            {
+              "name": "uid",
+              "label": "label.tag_uid",
+              "type": "text"
+            },
+            {
+              "name": "block",
+              "label": "label.first_data_block",
+              "type": "integer",
+              "default": 1,
+              "min": 1,
+              "max": 254
+            },
+            {
+              "name": "count",
+              "label": "label.data_block_count",
+              "type": "integer",
+              "default": 1,
+              "min": 1,
+              "max": 215
+            }
+          ],
+          "result": [
+            {
+              "name": "uid",
+              "label": "label.tag_uid",
+              "type": "text"
+            },
+            {
+              "name": "blocks",
+              "label": "label.blocks_cleared",
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "data_hex",
+              "label": "label.data_hex",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "reset_reader",
+          "label": "label.reset_reader",
+          "result": [
+            {
+              "name": "antenna_enabled",
+              "label": "label.antenna_enabled",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "set_antenna",
+          "label": "label.set_antenna",
+          "parameters": [
+            {
+              "name": "enabled",
+              "label": "label.antenna_enabled",
+              "type": "boolean"
+            }
+          ],
+          "result": [
+            {
+              "name": "antenna_enabled",
+              "label": "label.antenna_enabled",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "_simulate_tag",
+          "label": "label.simulate_a_tag",
+          "hidden": true,
+          "parameters": [
+            {
+              "name": "uid",
+              "type": "text",
+              "required": true,
+              "nullable": true
+            }
+          ]
+        }
+      ],
+      "terminals": [
+        {
+          "id": "MOSI",
+          "label": "MOSI",
+          "capability": "spi_transfer"
+        },
+        {
+          "id": "MISO",
+          "label": "MISO",
+          "capability": "spi_transfer"
+        },
+        {
+          "id": "SCLK",
+          "label": "SCLK",
+          "capability": "spi_transfer"
+        },
+        {
+          "id": "CS",
+          "label": "CS",
+          "capability": "spi_transfer"
+        },
+        {
+          "id": "RST",
+          "label": "RST",
+          "capability": "digital_write"
+        }
+      ]
+    }
+  ]
+}

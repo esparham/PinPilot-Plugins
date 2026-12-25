@@ -1,0 +1,730 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-ftp",
+  "name": "FTP",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "ftp",
+      "name": {
+        "en": "FTP",
+        "de": "FTP"
+      },
+      "description": {
+        "en": "Browse, read, upload, and manage files on an FTP or FTPS server.",
+        "de": "Dateien auf einem FTP- oder FTPS-Server durchsuchen, lesen, hochladen und verwalten."
+      },
+      "icon": "⇄",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "panels": {
+        "source": "index.html"
+      },
+      "options": [
+        {
+          "name": "host",
+          "label": {
+            "en": "Hostname or IP address",
+            "de": "Hostname oder IP-Adresse"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "port",
+          "label": {
+            "en": "TCP port",
+            "de": "TCP-Port"
+          },
+          "type": "integer",
+          "default": 21,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "name": "security",
+          "label": {
+            "en": "Security",
+            "de": "Sicherheit"
+          },
+          "type": "text",
+          "default": "ftps_explicit",
+          "options": [
+            {
+              "value": "ftps_explicit",
+              "label": {
+                "en": "FTPS (Explicit TLS)",
+                "de": "FTPS (Explizites TLS)"
+              }
+            },
+            {
+              "value": "ftps_implicit",
+              "label": {
+                "en": "FTPS (Implicit TLS)",
+                "de": "FTPS (Implizites TLS)"
+              }
+            },
+            {
+              "value": "ftp",
+              "label": {
+                "en": "FTP (Plaintext)",
+                "de": "FTP (Unverschlüsselt)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "username",
+          "label": {
+            "en": "Username",
+            "de": "Benutzername"
+          },
+          "type": "text",
+          "default": "anonymous"
+        },
+        {
+          "name": "password",
+          "label": {
+            "en": "Password",
+            "de": "Passwort"
+          },
+          "type": "secret"
+        },
+        {
+          "name": "base_path",
+          "label": {
+            "en": "Base directory",
+            "de": "Basisverzeichnis"
+          },
+          "type": "text",
+          "default": "/"
+        },
+        {
+          "name": "download_dir",
+          "label": {
+            "en": "Default download directory (on host)",
+            "de": "Standard-Download-Verzeichnis (auf Host)"
+          },
+          "type": "text",
+          "default": "",
+          "help": {
+            "en": "Optional local directory on the PinPilot host where downloaded files are saved by default.",
+            "de": "Optionales lokales Verzeichnis auf dem PinPilot-Host, in dem heruntergeladene Dateien standardmäßig gespeichert werden."
+          }
+        },
+        {
+          "name": "passive",
+          "label": {
+            "en": "Passive mode (PASV)",
+            "de": "Passivmodus (PASV)"
+          },
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "verify_tls",
+          "label": {
+            "en": "Verify TLS certificate",
+            "de": "TLS-Zertifikat prüfen"
+          },
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "timeout_seconds",
+          "label": {
+            "en": "Timeout (seconds)",
+            "de": "Zeitlimit (Sekunden)"
+          },
+          "type": "integer",
+          "default": 15,
+          "min": 1,
+          "max": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ok",
+          "label": {
+            "en": "Succeeded",
+            "de": "Erfolgreich"
+          },
+          "type": "boolean"
+        },
+        {
+          "name": "path",
+          "label": {
+            "en": "Remote path",
+            "de": "Remote-Pfad"
+          },
+          "type": "text"
+        },
+        {
+          "name": "entries",
+          "label": {
+            "en": "Directory entries",
+            "de": "Verzeichniseinträge"
+          },
+          "type": "json"
+        },
+        {
+          "name": "contents",
+          "label": {
+            "en": "File contents",
+            "de": "Dateiinhalt"
+          },
+          "type": "json"
+        },
+        {
+          "name": "size",
+          "label": {
+            "en": "Byte size",
+            "de": "Größe in Bytes"
+          },
+          "type": "integer"
+        },
+        {
+          "name": "message",
+          "label": {
+            "en": "Status message",
+            "de": "Statusmeldung"
+          },
+          "type": "text"
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "name": "test_connection",
+          "label": {
+            "en": "Test connection",
+            "de": "Verbindung testen"
+          },
+          "parameters": [],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Working directory",
+                "de": "Arbeitsverzeichnis"
+              },
+              "type": "text"
+            },
+            {
+              "name": "welcome",
+              "label": {
+                "en": "Server welcome",
+                "de": "Server-Begrüßung"
+              },
+              "type": "text"
+            },
+            {
+              "name": "message",
+              "label": {
+                "en": "Status message",
+                "de": "Statusmeldung"
+              },
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "list_directory",
+          "label": {
+            "en": "List directory",
+            "de": "Verzeichnis auflisten"
+          },
+          "parameters": [
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote directory",
+                "de": "Remote-Verzeichnis"
+              },
+              "type": "text",
+              "default": ""
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote path",
+                "de": "Remote-Pfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "entries",
+              "label": {
+                "en": "Directory entries",
+                "de": "Verzeichniseinträge"
+              },
+              "type": "json"
+            },
+            {
+              "name": "count",
+              "label": {
+                "en": "Entry count",
+                "de": "Anzahl Einträge"
+              },
+              "type": "integer"
+            }
+          ]
+        },
+        {
+          "name": "read_file",
+          "label": {
+            "en": "Read file",
+            "de": "Datei lesen"
+          },
+          "parameters": [
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote file path",
+                "de": "Remote-Dateipfad"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "decode",
+              "label": {
+                "en": "Decode",
+                "de": "Dekodierung"
+              },
+              "type": "text",
+              "default": "text",
+              "options": [
+                {
+                  "value": "text",
+                  "label": {
+                    "en": "Plain text (UTF-8)",
+                    "de": "Klartext (UTF-8)"
+                  }
+                },
+                {
+                  "value": "json",
+                  "label": {
+                    "en": "JSON",
+                    "de": "JSON"
+                  }
+                },
+                {
+                  "value": "base64",
+                  "label": {
+                    "en": "Base64",
+                    "de": "Base64"
+                  }
+                }
+              ]
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote file path",
+                "de": "Remote-Dateipfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "contents",
+              "label": {
+                "en": "File contents",
+                "de": "Dateiinhalt"
+              },
+              "type": "json"
+            },
+            {
+              "name": "size",
+              "label": {
+                "en": "Byte size",
+                "de": "Größe in Bytes"
+              },
+              "type": "integer"
+            }
+          ]
+        },
+        {
+          "name": "write_file",
+          "label": {
+            "en": "Write file",
+            "de": "Datei schreiben"
+          },
+          "parameters": [
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote file path",
+                "de": "Remote-Dateipfad"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "contents",
+              "label": {
+                "en": "File contents",
+                "de": "Dateiinhalt"
+              },
+              "type": "text",
+              "required": true,
+              "multiline": true
+            },
+            {
+              "name": "encoding",
+              "label": {
+                "en": "Encoding",
+                "de": "Kodierung"
+              },
+              "type": "text",
+              "default": "utf-8",
+              "options": [
+                {
+                  "value": "utf-8",
+                  "label": {
+                    "en": "UTF-8 text",
+                    "de": "UTF-8-Text"
+                  }
+                },
+                {
+                  "value": "base64",
+                  "label": {
+                    "en": "Base64",
+                    "de": "Base64"
+                  }
+                }
+              ]
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote file path",
+                "de": "Remote-Dateipfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "size",
+              "label": {
+                "en": "Byte size",
+                "de": "Größe in Bytes"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "message",
+              "label": {
+                "en": "Status message",
+                "de": "Statusmeldung"
+              },
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "make_directory",
+          "label": {
+            "en": "Create folder",
+            "de": "Ordner erstellen"
+          },
+          "parameters": [
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote directory path",
+                "de": "Remote-Verzeichnispfad"
+              },
+              "type": "text",
+              "required": true
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote path",
+                "de": "Remote-Pfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "message",
+              "label": {
+                "en": "Status message",
+                "de": "Statusmeldung"
+              },
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "rename",
+          "label": {
+            "en": "Rename or move",
+            "de": "Umbenennen oder verschieben"
+          },
+          "parameters": [
+            {
+              "name": "from_path",
+              "label": {
+                "en": "Source path",
+                "de": "Quellpfad"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "to_path",
+              "label": {
+                "en": "Destination path",
+                "de": "Zielpfad"
+              },
+              "type": "text",
+              "required": true
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Destination path",
+                "de": "Zielpfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "message",
+              "label": {
+                "en": "Status message",
+                "de": "Statusmeldung"
+              },
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "delete_file",
+          "label": {
+            "en": "Delete file",
+            "de": "Datei löschen"
+          },
+          "parameters": [
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote file path",
+                "de": "Remote-Dateipfad"
+              },
+              "type": "text",
+              "required": true
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote path",
+                "de": "Remote-Pfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "message",
+              "label": {
+                "en": "Status message",
+                "de": "Statusmeldung"
+              },
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "delete_directory",
+          "label": {
+            "en": "Delete folder",
+            "de": "Ordner löschen"
+          },
+          "parameters": [
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote directory path",
+                "de": "Remote-Verzeichnispfad"
+              },
+              "type": "text",
+              "required": true
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote path",
+                "de": "Remote-Pfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "message",
+              "label": {
+                "en": "Status message",
+                "de": "Statusmeldung"
+              },
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "download_file",
+          "label": {
+            "en": "Download file to host",
+            "de": "Datei auf Host herunterladen"
+          },
+          "parameters": [
+            {
+              "name": "remote_path",
+              "label": {
+                "en": "Remote file path",
+                "de": "Remote-Dateipfad"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "local_path",
+              "label": {
+                "en": "Destination path on host",
+                "de": "Zielpfad auf dem Host"
+              },
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "overwrite",
+              "label": {
+                "en": "Overwrite existing file",
+                "de": "Vorhandene Datei überschreiben"
+              },
+              "type": "boolean",
+              "default": true
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": {
+                "en": "Succeeded",
+                "de": "Erfolgreich"
+              },
+              "type": "boolean"
+            },
+            {
+              "name": "path",
+              "label": {
+                "en": "Remote file path",
+                "de": "Remote-Dateipfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "local_path",
+              "label": {
+                "en": "Saved host path",
+                "de": "Gespeicherter Host-Pfad"
+              },
+              "type": "text"
+            },
+            {
+              "name": "size",
+              "label": {
+                "en": "Byte size",
+                "de": "Größe in Bytes"
+              },
+              "type": "integer"
+            },
+            {
+              "name": "message",
+              "label": {
+                "en": "Status message",
+                "de": "Statusmeldung"
+              },
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

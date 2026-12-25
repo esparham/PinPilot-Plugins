@@ -1,0 +1,13 @@
+{
+  "mcp3008_interface.name": "MCP3008 Hardwareschnittstelle",
+  "mcp3008_interface.description": "Acht Analogeingänge an SPI0. GPIO10 → DIN, GPIO9 → DOUT, GPIO11 → CLK und GPIO8 oder GPIO7 → CS.",
+  "label.read_current_state": "Aktuellen Zustand lesen",
+  "label.analog_input_levels_0_1": "Analogeingangswerte (0–1)",
+  "label.chip_select": "Chip-Auswahl",
+  "label.above_threshold": "Analogeingang über gemeinsamem Schwellenwert",
+  "label.below_threshold": "Analogeingang unter gemeinsamem Schwellenwert",
+  "label.pin": "Pin",
+  "label.threshold": "Gemeinsamer Analogschwellenwert (0–1)",
+  "label.value": "Wert",
+  "label.shared_threshold_help": "Für gemeinsame Schwellenwertereignisse. Wählen Sie im Workflow den Sensor-Schwellenwert für unabhängige Einstellungen."
+}

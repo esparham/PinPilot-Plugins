@@ -1,0 +1,16 @@
+{
+  "setup.title": "Potentiometer anschließen",
+  "setup.description": "Verbinde den mittleren Schleifer mit einem Pico-ADC-Pin oder einem MCP3008-Kanal. Verbinde die äußeren Anschlüsse mit Masse und der ADC-Referenzspannung. Verwende beim Pico 3,3 V.",
+  "rotary_potentiometer.name": "Drehpotentiometer",
+  "rotary_potentiometer.description": "Lies die Schleiferposition über einen ADC-Kanal des Pico oder MCP3008 aus.",
+  "label.position": "Position",
+  "label.read_sensor": "Sensor auslesen",
+  "label.value_above_threshold": "Wert über Schwellenwert",
+  "label.analog_level": "Analogwert",
+  "label.value_below_threshold": "Wert unter Schwellenwert",
+  "label.threshold": "Schwellenwert",
+  "label.minimum_position_change": "Minimale Positionsänderung",
+  "help.deadband": "Eine Änderung von 0,01 entspricht einem Prozentpunkt des Stellwegs. Stelle 0 ein, um jede Änderung zu veröffentlichen.",
+  "completed_read": "Aktion „Sensor auslesen“ abgeschlossen",
+  "label.wiper_out": "Schleifer (OUT)"
+}

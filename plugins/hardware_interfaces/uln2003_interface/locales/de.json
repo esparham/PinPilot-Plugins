@@ -1,0 +1,22 @@
+{
+  "uln2003_interface.name": "ULN2003 Schrittmotortreiber",
+  "uln2003_interface.description": "Vier massegeschaltete Spulenausgänge für einen unipolaren Schrittmotor wie den 28BYJ-48. Verbinde den gemeinsamen Motoranschluss mit seiner Nennversorgung und nutze eine gemeinsame Masse mit dem Pi.",
+  "label.read_current_state": "Aktuellen Zustand lesen",
+  "label.last_commanded_outputs": "Zuletzt angeforderte Ausgangswerte",
+  "unipolar_stepper.name": "Unipolarer Schrittmotor",
+  "unipolar_stepper.description": "Vierphasige Halbschrittsteuerung über einen kompatiblen Motortreiber. Ordne die Spulen in ihrer physischen Reihenfolge zu. Die Position entspricht der angeforderten relativen Schrittzahl.",
+  "label.half_step_delay_ms": "Halbschrittverzögerung (ms)",
+  "label.hold_torque_after_movement": "Haltemoment nach Bewegung",
+  "label.commanded_position_half_steps": "Angeforderte Position (Halbschritte)",
+  "label.move_half_steps": "Halbschritte bewegen",
+  "label.steps_negative_reverses_direction": "Schritte (negativ kehrt die Richtung um)",
+  "label.release_coils": "Spulen freigeben",
+  "label.motor_common": "Gemeinsamer Motoranschluss (+)",
+  "label.coil_1": "Spule 1",
+  "label.coil_2": "Spule 2",
+  "label.coil_3": "Spule 3",
+  "label.coil_4": "Spule 4",
+  "label.movement_completed": "Schrittmotorbewegung abgeschlossen",
+  "label.position": "Position",
+  "label.steps": "Schritte"
+}

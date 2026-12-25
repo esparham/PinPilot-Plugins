@@ -1,0 +1,13 @@
+{
+  "on": "Ein",
+  "off": "Aus",
+  "led_board.name": "LEDBoard (5 LEDs)",
+  "led_board.description": "GPIO Zero LEDBoard mit PWM-Helligkeitsregelung.",
+  "label.value": "Wert",
+  "label.pwm_brightness": "PWM-Helligkeit",
+  "label.turn_on": "Einschalten",
+  "label.turn_off": "Ausschalten",
+  "label.toggle": "Umschalten",
+  "label.set_power": "Ein-/Ausschalten",
+  "label.enabled": "Aktiviert"
+}

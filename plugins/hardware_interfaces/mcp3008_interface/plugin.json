@@ -1,0 +1,262 @@
+{
+  "protocol": 2,
+  "plugin_id": "mcp3008-interface",
+  "name": "MCP3008 hardware interface",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "mcp3008_interface",
+      "category": "hardware",
+      "name": "mcp3008_interface.name",
+      "direction": "bus",
+      "hardware_interface": {
+        "pin_state": true,
+        "layout": "dual_inline",
+        "pins": [
+          {
+            "id": "CH0",
+            "label": "CH0",
+            "position": 1,
+            "role": "analog_read"
+          },
+          {
+            "id": "CH1",
+            "label": "CH1",
+            "position": 2,
+            "role": "analog_read"
+          },
+          {
+            "id": "CH2",
+            "label": "CH2",
+            "position": 3,
+            "role": "analog_read"
+          },
+          {
+            "id": "CH3",
+            "label": "CH3",
+            "position": 4,
+            "role": "analog_read"
+          },
+          {
+            "id": "CH4",
+            "label": "CH4",
+            "position": 5,
+            "role": "analog_read"
+          },
+          {
+            "id": "CH5",
+            "label": "CH5",
+            "position": 6,
+            "role": "analog_read"
+          },
+          {
+            "id": "CH6",
+            "label": "CH6",
+            "position": 7,
+            "role": "analog_read"
+          },
+          {
+            "id": "CH7",
+            "label": "CH7",
+            "position": 8,
+            "role": "analog_read"
+          },
+          {
+            "id": "DGND",
+            "label": "DGND",
+            "position": 9,
+            "role": "ground"
+          },
+          {
+            "id": "CS",
+            "label": "CS",
+            "position": 10,
+            "role": "signal"
+          },
+          {
+            "id": "DIN",
+            "label": "DIN",
+            "position": 11,
+            "role": "signal"
+          },
+          {
+            "id": "DOUT",
+            "label": "DOUT",
+            "position": 12,
+            "role": "signal"
+          },
+          {
+            "id": "CLK",
+            "label": "CLK",
+            "position": 13,
+            "role": "signal"
+          },
+          {
+            "id": "AGND",
+            "label": "AGND",
+            "position": 14,
+            "role": "ground"
+          },
+          {
+            "id": "VREF",
+            "label": "VREF",
+            "position": 15,
+            "role": "reference"
+          },
+          {
+            "id": "VDD",
+            "label": "VDD",
+            "position": 16,
+            "role": "power"
+          }
+        ],
+        "upstream": [
+          "DIN",
+          "DOUT",
+          "CLK",
+          "CS"
+        ],
+        "endpoints": [
+          {
+            "id": "CH0",
+            "pin": "CH0",
+            "capabilities": [
+              "analog_read"
+            ]
+          },
+          {
+            "id": "CH1",
+            "pin": "CH1",
+            "capabilities": [
+              "analog_read"
+            ]
+          },
+          {
+            "id": "CH2",
+            "pin": "CH2",
+            "capabilities": [
+              "analog_read"
+            ]
+          },
+          {
+            "id": "CH3",
+            "pin": "CH3",
+            "capabilities": [
+              "analog_read"
+            ]
+          },
+          {
+            "id": "CH4",
+            "pin": "CH4",
+            "capabilities": [
+              "analog_read"
+            ]
+          },
+          {
+            "id": "CH5",
+            "pin": "CH5",
+            "capabilities": [
+              "analog_read"
+            ]
+          },
+          {
+            "id": "CH6",
+            "pin": "CH6",
+            "capabilities": [
+              "analog_read"
+            ]
+          },
+          {
+            "id": "CH7",
+            "pin": "CH7",
+            "capabilities": [
+              "analog_read"
+            ]
+          }
+        ],
+        "upstream_resource": 0
+      },
+      "interface": "spi",
+      "description": "mcp3008_interface.description",
+      "outputs": [
+        {"name": "CH0", "label": "CH0", "type": "number", "unit": "ratio", "min": 0, "max": 1, "required": true},
+        {"name": "CH1", "label": "CH1", "type": "number", "unit": "ratio", "min": 0, "max": 1, "required": true},
+        {"name": "CH2", "label": "CH2", "type": "number", "unit": "ratio", "min": 0, "max": 1, "required": true},
+        {"name": "CH3", "label": "CH3", "type": "number", "unit": "ratio", "min": 0, "max": 1, "required": true},
+        {"name": "CH4", "label": "CH4", "type": "number", "unit": "ratio", "min": 0, "max": 1, "required": true},
+        {"name": "CH5", "label": "CH5", "type": "number", "unit": "ratio", "min": 0, "max": 1, "required": true},
+        {"name": "CH6", "label": "CH6", "type": "number", "unit": "ratio", "min": 0, "max": 1, "required": true},
+        {"name": "CH7", "label": "CH7", "type": "number", "unit": "ratio", "min": 0, "max": 1, "required": true}
+      ],
+      "events": [
+        {
+          "name": "above_threshold",
+          "label": "label.above_threshold",
+          "payload": [
+            {"name": "pin", "label": "label.pin", "type": "string", "required": true},
+            {"name": "value", "label": "label.value", "type": "number", "required": true},
+            {"name": "threshold", "label": "label.threshold", "type": "number", "required": true}
+          ]
+        },
+        {
+          "name": "below_threshold",
+          "label": "label.below_threshold",
+          "payload": [
+            {"name": "pin", "label": "label.pin", "type": "string", "required": true},
+            {"name": "value", "label": "label.value", "type": "number", "required": true},
+            {"name": "threshold", "label": "label.threshold", "type": "number", "required": true}
+          ]
+        }
+      ],
+      "actions": [
+        {"name": "sample_channels", "label": "label.read_current_state", "hidden": true, "sample_interval_ms": 500},
+        {
+          "name": "__read_state",
+          "label": "label.read_current_state",
+          "inspection_only": true,
+          "result": [
+            {"name": "channels", "label": "label.analog_input_levels_0_1", "type": "object", "required": true}
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "chip_select",
+          "label": "label.chip_select",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {"name": "threshold", "label": "label.threshold", "type": "number", "default": 0.5, "min": 0, "max": 1, "help": "label.shared_threshold_help"}
+      ],
+      "terminals": [
+        {
+          "id": "MOSI",
+          "label": "MOSI",
+          "pin": "DIN",
+          "capability": "spi_transfer"
+        },
+        {
+          "id": "MISO",
+          "label": "MISO",
+          "pin": "DOUT",
+          "capability": "spi_transfer"
+        },
+        {
+          "id": "SCLK",
+          "label": "SCLK",
+          "pin": "CLK",
+          "capability": "spi_transfer"
+        },
+        {
+          "id": "CS",
+          "label": "CS",
+          "pin": "CS",
+          "capability": "spi_transfer"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "protocol": 2,
+  "plugin_id": "l293d-interface",
+  "name": "L293D motor driver",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "l293d_interface",
+      "name": "l293d_interface.name",
+      "category": "hardware",
+      "direction": "bus",
+      "description": "l293d_interface.description",
+      "pin_roles": [
+        "software_pwm",
+        "software_pwm",
+        "software_pwm",
+        "software_pwm",
+        "digital",
+        "digital"
+      ],
+      "pin_ui": {
+        "labels": [
+          "IN1",
+          "IN2",
+          "IN3",
+          "IN4",
+          "EN12",
+          "EN34"
+        ]
+      },
+      "hardware_interface": {
+        "pin_state": true,
+        "layout": "dual_inline",
+        "pins": [
+          {
+            "id": "EN12",
+            "label": "1,2 EN",
+            "position": 1,
+            "role": "control"
+          },
+          {
+            "id": "IN1",
+            "label": "IN1",
+            "position": 2,
+            "role": "signal"
+          },
+          {
+            "id": "OUT1",
+            "label": "OUT1",
+            "position": 3,
+            "role": "pwm_write"
+          },
+          {
+            "id": "GND1",
+            "label": "GND",
+            "position": 4,
+            "role": "ground"
+          },
+          {
+            "id": "GND2",
+            "label": "GND",
+            "position": 5,
+            "role": "ground"
+          },
+          {
+            "id": "OUT2",
+            "label": "OUT2",
+            "position": 6,
+            "role": "pwm_write"
+          },
+          {
+            "id": "IN2",
+            "label": "IN2",
+            "position": 7,
+            "role": "signal"
+          },
+          {
+            "id": "VCC2",
+            "label": "label.vcc2_motor",
+            "position": 8,
+            "role": "power"
+          },
+          {
+            "id": "EN34",
+            "label": "3,4 EN",
+            "position": 9,
+            "role": "control"
+          },
+          {
+            "id": "IN3",
+            "label": "IN3",
+            "position": 10,
+            "role": "signal"
+          },
+          {
+            "id": "OUT3",
+            "label": "OUT3",
+            "position": 11,
+            "role": "pwm_write"
+          },
+          {
+            "id": "GND3",
+            "label": "GND",
+            "position": 12,
+            "role": "ground"
+          },
+          {
+            "id": "GND4",
+            "label": "GND",
+            "position": 13,
+            "role": "ground"
+          },
+          {
+            "id": "OUT4",
+            "label": "OUT4",
+            "position": 14,
+            "role": "pwm_write"
+          },
+          {
+            "id": "IN4",
+            "label": "IN4",
+            "position": 15,
+            "role": "signal"
+          },
+          {
+            "id": "VCC1",
+            "label": "label.vcc1_5_v_logic",
+            "position": 16,
+            "role": "power"
+          }
+        ],
+        "upstream": [
+          "IN1",
+          "IN2",
+          "IN3",
+          "IN4",
+          "EN12",
+          "EN34"
+        ],
+        "endpoints": [
+          {
+            "id": "OUT1",
+            "pin": "OUT1",
+            "capabilities": [
+              "digital_write",
+              "pwm_write"
+            ]
+          },
+          {
+            "id": "OUT2",
+            "pin": "OUT2",
+            "capabilities": [
+              "digital_write",
+              "pwm_write"
+            ]
+          },
+          {
+            "id": "OUT3",
+            "pin": "OUT3",
+            "capabilities": [
+              "digital_write",
+              "pwm_write"
+            ]
+          },
+          {
+            "id": "OUT4",
+            "pin": "OUT4",
+            "capabilities": [
+              "digital_write",
+              "pwm_write"
+            ]
+          }
+        ]
+      },
+      "events": [
+        {
+          "name": "motor_started",
+          "label": "label.motor_started",
+          "payload": [
+            {"name": "bridge", "label": "label.bridge", "type": "string", "required": true},
+            {"name": "direction", "label": "label.direction", "type": "string", "required": true}
+          ]
+        },
+        {
+          "name": "motor_stopped",
+          "label": "label.motor_stopped",
+          "payload": [
+            {"name": "bridge", "label": "label.bridge", "type": "string", "required": true},
+            {"name": "direction", "label": "label.direction", "type": "string", "required": true}
+          ]
+        },
+        {
+          "name": "motor_direction_changed",
+          "label": "label.motor_direction_changed",
+          "payload": [
+            {"name": "bridge", "label": "label.bridge", "type": "string", "required": true},
+            {"name": "direction", "label": "label.direction", "type": "string", "required": true}
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "__read_state",
+          "label": "label.read_current_state",
+          "inspection_only": true,
+          "result": [
+            {
+              "name": "outputs",
+              "label": "label.last_commanded_outputs",
+              "type": "object",
+              "required": true
+            },
+            {"name": "enables", "label": "label.bridge_enables", "type": "object", "required": true}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "dc_motor",
+      "controls": [
+        {
+          "action": "forward"
+        },
+        {
+          "action": "backward"
+        },
+        {
+          "action": "reverse"
+        },
+        {
+          "action": "stop"
+        }
+      ],
+      "icon": "\u26ed",
+      "name": "dc_motor.name",
+      "category": "hardware",
+      "description": "dc_motor.description",
+      "direction": "output",
+      "outputs": [
+        {
+          "name": "value",
+          "label": "label.value",
+          "type": "object",
+          "nullable": true
+        }
+      ],
+      "options": [
+        {
+          "name": "pwm",
+          "label": "label.pwm_speed_control",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "name": "forward",
+          "label": "label.forward",
+          "parameters": []
+        },
+        {
+          "name": "backward",
+          "label": "label.backward",
+          "parameters": []
+        },
+        {
+          "name": "reverse",
+          "label": "label.reverse",
+          "parameters": []
+        },
+        {
+          "name": "stop",
+          "label": "label.stop",
+          "parameters": []
+        }
+      ],
+      "terminals": [
+        {
+          "id": "FORWARD",
+          "label": "FORWARD",
+          "capability": "digital_write",
+          "optional_capabilities": [
+            "pwm_write"
+          ]
+        },
+        {
+          "id": "BACKWARD",
+          "label": "BACKWARD",
+          "capability": "digital_write",
+          "optional_capabilities": [
+            "pwm_write"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "protocol": 2,
+  "plugin_id": "rotary-potentiometer",
+  "name": "Rotary potentiometer",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "rotary_potentiometer",
+      "category": "hardware",
+      "name": "rotary_potentiometer.name",
+      "direction": "sensor",
+      "description": "rotary_potentiometer.description",
+      "setup_help": {
+        "title": "setup.title",
+        "description": "setup.description"
+      },
+      "terminals": [
+        {
+          "id": "OUT",
+          "label": "label.wiper_out",
+          "capability": "analog_read"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "level",
+          "label": "label.position",
+          "type": "number",
+          "unit": "ratio"
+        }
+      ],
+      "actions": [
+        {
+          "name": "read",
+          "label": "label.read_sensor",
+          "result": [
+            {
+              "name": "level",
+              "label": "label.position",
+              "type": "number",
+              "unit": "ratio"
+            }
+          ],
+          "sample_interval_ms": 200
+        }
+      ],
+      "events": [
+        {
+          "name": "above",
+          "label": "label.value_above_threshold",
+          "payload": [
+            {
+              "name": "level",
+              "label": "label.analog_level",
+              "type": "number",
+              "unit": "ratio"
+            }
+          ]
+        },
+        {
+          "name": "below",
+          "label": "label.value_below_threshold",
+          "payload": [
+            {
+              "name": "level",
+              "label": "label.analog_level",
+              "type": "number",
+              "unit": "ratio"
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "action": "read"
+        }
+      ],
+      "status": {
+        "output": "level",
+        "format": "percent"
+      },
+      "options": [
+        {
+          "name": "threshold",
+          "label": "label.threshold",
+          "type": "number",
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "deadband",
+          "label": "label.minimum_position_change",
+          "help": "help.deadband",
+          "type": "number",
+          "default": 0.01,
+          "min": 0,
+          "max": 1
+        }
+      ]
+    }
+  ]
+}

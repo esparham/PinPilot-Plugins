@@ -1,0 +1,22 @@
+{
+  "l293d_interface.name": "L293D motor driver",
+  "l293d_interface.description": "Two H-bridges for DC motors. Connect each motor across OUT1/OUT2 or OUT3/OUT4. Use a separate rated motor supply, 5 V logic supply and common ground.",
+  "label.read_current_state": "Read current state",
+  "label.bridge_enables": "Bridge enable signals",
+  "label.last_commanded_outputs": "Last commanded outputs",
+  "dc_motor.name": "DC motor",
+  "dc_motor.description": "A DC motor connected to a compatible hardware interface such as the L293D. Connect its leads across one H-bridge output pair.",
+  "label.value": "Value",
+  "label.pwm_speed_control": "PWM speed control",
+  "label.forward": "Forward",
+  "label.backward": "Backward",
+  "label.reverse": "Reverse",
+  "label.stop": "Stop",
+  "label.vcc2_motor": "VCC2 (motor)",
+  "label.vcc1_5_v_logic": "VCC1 (5 V logic)",
+  "label.bridge": "Bridge",
+  "label.direction": "Direction",
+  "label.motor_direction_changed": "Motor direction changed",
+  "label.motor_started": "Motor started",
+  "label.motor_stopped": "Motor stopped"
+}

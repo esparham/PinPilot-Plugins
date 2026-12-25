@@ -1,0 +1,126 @@
+{
+  "protocol": 2,
+  "plugin_id": "gpiozero-rotary_encoder",
+  "name": "Rotary encoder (KY-040)",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "rotary_encoder",
+      "status": {
+        "output": "value",
+        "format": "count",
+        "message": "stepCount"
+      },
+      "icon": "⟳",
+      "name": "rotary_encoder.name",
+      "category": "hardware",
+      "description": "rotary_encoder.description",
+      "direction": "input",
+      "interface": "gpio",
+      "pin_roles": [
+        "digital",
+        "digital"
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "label": "label.value",
+          "type": "integer",
+          "nullable": true
+        }
+      ],
+      "options": [
+        {
+          "name": "wrap",
+          "label": "label.wrap_steps",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "max_steps",
+          "label": "label.maximum_steps",
+          "type": "integer",
+          "default": 0,
+          "min": 0
+        },
+        {
+          "name": "bounce_time",
+          "label": "label.debounce_seconds",
+          "type": "number",
+          "default": 0.0,
+          "min": 0
+        },
+        {
+          "name": "threshold_steps",
+          "label": "label.step_thresholds",
+          "type": "json",
+          "default": [
+            0,
+            0
+          ],
+          "help": "help.step_thresholds"
+        }
+      ],
+      "events": [
+        {
+          "name": "clockwise",
+          "label": "label.turned_clockwise",
+          "payload": [
+            {
+              "name": "value",
+              "label": "label.value",
+              "type": "integer",
+              "nullable": true
+            }
+          ]
+        },
+        {
+          "name": "counterclockwise",
+          "label": "label.turned_counterclockwise",
+          "payload": [
+            {
+              "name": "value",
+              "label": "label.value",
+              "type": "integer",
+              "nullable": true
+            }
+          ]
+        },
+        {
+          "name": "rotated",
+          "label": "label.rotated",
+          "payload": [
+            {
+              "name": "value",
+              "label": "label.value",
+              "type": "integer",
+              "nullable": true
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "_poll_interface",
+          "label": "label.poll_interface",
+          "hidden": true,
+          "interface_only": true,
+          "sample_interval_ms": 200
+        }
+      ],
+      "terminals": [
+        {
+          "id": "A",
+          "label": "A",
+          "capability": "gpio_edges"
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "capability": "gpio_edges"
+        }
+      ]
+    }
+  ]
+}

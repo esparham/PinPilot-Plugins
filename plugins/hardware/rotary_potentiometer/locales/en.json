@@ -1,0 +1,16 @@
+{
+  "setup.title": "Wire the potentiometer",
+  "setup.description": "Connect the center wiper to a Pico ADC pin or an MCP3008 channel. Connect the outer terminals to ground and the ADC reference voltage. For a Pico, use 3.3 V.",
+  "rotary_potentiometer.name": "Rotary potentiometer",
+  "rotary_potentiometer.description": "Read the wiper position through a Pico or MCP3008 ADC channel.",
+  "label.position": "Position",
+  "label.read_sensor": "Read sensor",
+  "label.value_above_threshold": "Value above threshold",
+  "label.analog_level": "Analog level",
+  "label.value_below_threshold": "Value below threshold",
+  "label.threshold": "Threshold",
+  "label.minimum_position_change": "Minimum position change",
+  "help.deadband": "A change of 0.01 is one percentage point of travel. Set this to 0 to publish every change.",
+  "completed_read": "Read sensor completed",
+  "label.wiper_out": "Wiper (OUT)"
+}

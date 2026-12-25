@@ -1,0 +1,10 @@
+{
+  "infrared_receiver.name": "Infrarot-Fernbedienungsempfänger",
+  "infrared_receiver.description": "Empfängt NEC-Infrarot-Tastencodes über ein aktiv-low 38-kHz-Empfängermodul.",
+  "hint.wiring": "Verbinde den 3,3-V-kompatiblen OUT des Empfängers mit dem gewählten GPIO und GND mit der Masse des Pi. Verwende die für das Modul angegebene Versorgungsspannung.",
+  "waiting.remote_button": "Warte auf einen Tastendruck der Fernbedienung",
+  "label.last_code": "Letzter Code",
+  "label.button_pressed": "Taste gedrückt",
+  "label.remote_code": "Fernbedienungscode",
+  "label.poll_interface": "Schnittstelle abfragen"
+}

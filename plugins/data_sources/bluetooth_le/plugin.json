@@ -1,0 +1,232 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-bluetooth-le",
+  "name": "Bluetooth LE",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "bluetooth_le",
+      "name": {
+        "en": "Bluetooth LE",
+        "de": "Bluetooth LE"
+      },
+      "description": {
+        "en": "Discover Bluetooth LE peripherals and read or write GATT characteristics.",
+        "de": "Erkenne Bluetooth-LE-Geräte und lies oder schreibe GATT-Merkmale."
+      },
+      "icon": "ᛒ",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "options": [
+        {
+          "name": "address",
+          "label": {
+            "en": "Device address",
+            "de": "Geräteadresse"
+          },
+          "type": "text",
+          "default": "",
+          "help": {
+            "en": "Create the source and use Discover devices to find its address. Linux requires a running BlueZ Bluetooth service.",
+            "de": "Erstelle die Quelle und suche mit „Geräte suchen“ nach der Adresse. Unter Linux muss der BlueZ-Bluetooth-Dienst laufen."
+          }
+        },
+        {
+          "name": "timeout_seconds",
+          "label": {
+            "en": "Timeout (seconds)",
+            "de": "Zeitlimit (Sekunden)"
+          },
+          "type": "integer",
+          "default": 8,
+          "min": 1,
+          "max": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "devices",
+          "label": {
+            "en": "Discovered devices",
+            "de": "Erkannte Geräte"
+          },
+          "type": "array"
+        },
+        {
+          "name": "services",
+          "label": {
+            "en": "GATT services",
+            "de": "GATT-Dienste"
+          },
+          "type": "array"
+        },
+        {
+          "name": "text",
+          "label": {
+            "en": "Received text",
+            "de": "Empfangener Text"
+          },
+          "type": "text"
+        },
+        {
+          "name": "hex",
+          "label": {
+            "en": "Received hex",
+            "de": "Empfangene Hex-Daten"
+          },
+          "type": "text"
+        },
+        {
+          "name": "bytes_read",
+          "label": {
+            "en": "Bytes read",
+            "de": "Gelesene Bytes"
+          },
+          "type": "integer"
+        },
+        {
+          "name": "written",
+          "label": {
+            "en": "Bytes written",
+            "de": "Geschriebene Bytes"
+          },
+          "type": "integer"
+        }
+      ],
+      "actions": [
+        {
+          "name": "scan",
+          "label": {
+            "en": "Discover devices",
+            "de": "Geräte suchen"
+          },
+          "parameters": [],
+          "result": [
+            {
+              "name": "devices",
+              "label": {
+                "en": "Discovered devices",
+                "de": "Erkannte Geräte"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        {
+          "name": "services",
+          "label": {
+            "en": "List services",
+            "de": "Dienste auflisten"
+          },
+          "parameters": [],
+          "result": [
+            {
+              "name": "services",
+              "label": {
+                "en": "GATT services",
+                "de": "GATT-Dienste"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        {
+          "name": "read",
+          "label": {
+            "en": "Read characteristic",
+            "de": "Merkmal lesen"
+          },
+          "parameters": [
+            {
+              "name": "characteristic",
+              "label": {
+                "en": "Characteristic UUID",
+                "de": "Merkmals-UUID"
+              },
+              "type": "text",
+              "required": true
+            }
+          ],
+          "result": [
+            {
+              "name": "text",
+              "label": {
+                "en": "Received text",
+                "de": "Empfangener Text"
+              },
+              "type": "text"
+            },
+            {
+              "name": "hex",
+              "label": {
+                "en": "Received hex",
+                "de": "Empfangene Hex-Daten"
+              },
+              "type": "text"
+            },
+            {
+              "name": "bytes_read",
+              "label": {
+                "en": "Bytes read",
+                "de": "Gelesene Bytes"
+              },
+              "type": "integer"
+            }
+          ]
+        },
+        {
+          "name": "write",
+          "label": {
+            "en": "Write characteristic",
+            "de": "Merkmal schreiben"
+          },
+          "parameters": [
+            {
+              "name": "characteristic",
+              "label": {
+                "en": "Characteristic UUID",
+                "de": "Merkmals-UUID"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "hex",
+              "label": {
+                "en": "Data (hex)",
+                "de": "Daten (Hex)"
+              },
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "response",
+              "label": {
+                "en": "Write with response",
+                "de": "Schreiben mit Antwort"
+              },
+              "type": "boolean",
+              "default": true
+            }
+          ],
+          "result": [
+            {
+              "name": "written",
+              "label": {
+                "en": "Bytes written",
+                "de": "Geschriebene Bytes"
+              },
+              "type": "integer"
+            }
+          ]
+        }
+      ],
+      "timeout_option": "timeout_seconds",
+      "panels": {
+        "source": "index.html"
+      }
+    }
+  ]
+}

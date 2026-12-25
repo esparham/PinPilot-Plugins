@@ -1,0 +1,573 @@
+{
+  "protocol": 2,
+  "plugin_id": "lcd1602-pcf8574",
+  "name": "LCD1602 I²C",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "lcd1602_pcf8574",
+      "name": "lcd1602_pcf8574.name",
+      "category": "hardware",
+      "direction": "output",
+      "interface": "i2c",
+      "description": "lcd1602_pcf8574.description",
+      "status": {
+        "outputs": [
+          "line_1",
+          "line_2"
+        ],
+        "message": "status.message"
+      },
+      "options": [
+        {
+          "name": "bus",
+          "label": "label.linux_i_c_bus",
+          "hidden": true,
+          "type": "integer",
+          "default": 1,
+          "min": 0
+        },
+        {
+          "name": "sda_gpio",
+          "label": "SDA (BCM GPIO)",
+          "hidden": true,
+          "type": "integer",
+          "default": null,
+          "nullable": true,
+          "min": 0,
+          "max": 53
+        },
+        {
+          "name": "scl_gpio",
+          "label": "SCL (BCM GPIO)",
+          "hidden": true,
+          "type": "integer",
+          "default": null,
+          "nullable": true,
+          "min": 0,
+          "max": 53
+        },
+        {
+          "name": "address",
+          "label": "label.i_c_address_decimal",
+          "type": "integer",
+          "default": 39,
+          "min": 3,
+          "max": 119
+        },
+        {
+          "name": "backlight",
+          "label": "label.backlight_on_at_startup",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "active_high_backlight",
+          "label": "label.active_high_backlight",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "initial_text",
+          "label": "label.startup_text",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "outputs": [
+        {
+          "name": "line_1",
+          "label": "label.first_line",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "line_2",
+          "label": "label.second_line",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cursor_row",
+          "label": "label.cursor_row",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "cursor_column",
+          "label": "label.cursor_column",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "backlight_enabled",
+          "label": "label.backlight_enabled",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "display_enabled",
+          "label": "label.display_enabled",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "cursor_enabled",
+          "label": "label.cursor_visible",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "blink_enabled",
+          "label": "label.cursor_blinking",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "text_direction",
+          "label": "label.text_direction",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "autoscroll_enabled",
+          "label": "label.autoscroll_enabled",
+          "type": "boolean",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "name": "write_text",
+          "label": "label.replace_screen_text",
+          "parameters": [
+            {
+              "name": "text",
+              "label": "label.text_up_to_two_lines",
+              "type": "text",
+              "multiline": true,
+              "default": ""
+            }
+          ]
+        },
+        {
+          "name": "write_line",
+          "label": "label.replace_one_line",
+          "parameters": [
+            {
+              "name": "row",
+              "label": "label.row_0_1",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 1
+            },
+            {
+              "name": "text",
+              "label": "label.text",
+              "type": "text",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "name": "write",
+          "label": "label.write_at_cursor",
+          "parameters": [
+            {
+              "name": "text",
+              "label": "label.text",
+              "type": "text",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "name": "clear",
+          "label": "label.clear_display"
+        },
+        {
+          "name": "home",
+          "label": "label.return_display_and_cursor_home"
+        },
+        {
+          "name": "set_cursor",
+          "label": "label.set_cursor_position",
+          "parameters": [
+            {
+              "name": "row",
+              "label": "label.row_0_1",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 1
+            },
+            {
+              "name": "column",
+              "label": "label.column_0_15",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 15
+            }
+          ]
+        },
+        {
+          "name": "move_cursor",
+          "label": "label.move_cursor",
+          "parameters": [
+            {
+              "name": "direction",
+              "label": "label.direction",
+              "type": "string",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "label.left"
+                },
+                {
+                  "value": "right",
+                  "label": "label.right"
+                }
+              ]
+            },
+            {
+              "name": "positions",
+              "label": "label.positions",
+              "type": "integer",
+              "default": 1,
+              "min": 1,
+              "max": 40
+            }
+          ]
+        },
+        {
+          "name": "set_backlight",
+          "label": "label.set_backlight",
+          "parameters": [
+            {
+              "name": "enabled",
+              "label": "label.backlight_enabled",
+              "type": "boolean",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "set_display",
+          "label": "label.set_display_visibility",
+          "parameters": [
+            {
+              "name": "enabled",
+              "label": "label.display_enabled",
+              "type": "boolean",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "set_cursor_visible",
+          "label": "label.set_cursor_visibility",
+          "parameters": [
+            {
+              "name": "enabled",
+              "label": "label.cursor_visible",
+              "type": "boolean",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "set_blink",
+          "label": "label.set_cursor_blink",
+          "parameters": [
+            {
+              "name": "enabled",
+              "label": "label.blink_enabled",
+              "type": "boolean",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "set_text_direction",
+          "label": "label.set_text_direction",
+          "parameters": [
+            {
+              "name": "direction",
+              "label": "label.text_direction",
+              "type": "string",
+              "default": "left_to_right",
+              "options": [
+                {
+                  "value": "left_to_right",
+                  "label": "label.left_to_right"
+                },
+                {
+                  "value": "right_to_left",
+                  "label": "label.right_to_left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "set_autoscroll",
+          "label": "label.set_autoscroll",
+          "parameters": [
+            {
+              "name": "enabled",
+              "label": "label.autoscroll_enabled",
+              "type": "boolean",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "shift_display",
+          "label": "label.shift_display",
+          "parameters": [
+            {
+              "name": "direction",
+              "label": "label.direction",
+              "type": "string",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "label.left"
+                },
+                {
+                  "value": "right",
+                  "label": "label.right"
+                }
+              ]
+            },
+            {
+              "name": "positions",
+              "label": "label.positions",
+              "type": "integer",
+              "default": 1,
+              "min": 1,
+              "max": 40
+            }
+          ]
+        },
+        {
+          "name": "scroll_text",
+          "label": "label.scroll_text",
+          "parameters": [
+            {
+              "name": "row",
+              "label": "label.row_0_1",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 1
+            },
+            {
+              "name": "text",
+              "label": "label.single_line_up_to_64_characters",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "interval_ms",
+              "label": "label.frame_interval_ms",
+              "type": "integer",
+              "default": 100,
+              "min": 20,
+              "max": 1000
+            },
+            {
+              "name": "direction",
+              "label": "label.direction",
+              "type": "string",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "label.left"
+                },
+                {
+                  "value": "right",
+                  "label": "label.right"
+                }
+              ]
+            }
+          ],
+          "result": []
+        },
+        {
+          "name": "flash_message",
+          "label": "label.flash_message",
+          "parameters": [
+            {
+              "name": "text",
+              "label": "label.message_up_to_two_lines",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "repeats",
+              "label": "label.repeats",
+              "type": "integer",
+              "default": 3,
+              "min": 1,
+              "max": 3
+            },
+            {
+              "name": "on_ms",
+              "label": "label.on_time_ms",
+              "type": "integer",
+              "default": 300,
+              "min": 50,
+              "max": 1000
+            },
+            {
+              "name": "off_ms",
+              "label": "label.off_time_ms",
+              "type": "integer",
+              "default": 200,
+              "min": 50,
+              "max": 1000
+            }
+          ],
+          "result": []
+        },
+        {
+          "name": "define_glyph",
+          "label": "label.define_custom_glyph",
+          "parameters": [
+            {
+              "name": "slot",
+              "label": "label.glyph_slot_0_7",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 7
+            },
+            {
+              "name": "pixels",
+              "label": "label.eight_5_bit_pixel_rows_0_31",
+              "type": "array",
+              "default": [
+                0,
+                10,
+                31,
+                31,
+                31,
+                14,
+                4,
+                0
+              ],
+              "items": {
+                "type": "integer",
+                "min": 0,
+                "max": 31
+              }
+            }
+          ]
+        },
+        {
+          "name": "write_glyph",
+          "label": "label.write_custom_glyph_at_cursor",
+          "parameters": [
+            {
+              "name": "slot",
+              "label": "label.glyph_slot_0_7",
+              "type": "integer",
+              "default": 0,
+              "min": 0,
+              "max": 7
+            }
+          ]
+        },
+        {
+          "name": "reset",
+          "label": "label.reset_display"
+        },
+        {
+          "name": "read_state",
+          "label": "label.read_display_state",
+          "result": [
+            {
+              "name": "line_1",
+              "label": "label.first_line",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "line_2",
+              "label": "label.second_line",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "cursor_row",
+              "label": "label.cursor_row",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "cursor_column",
+              "label": "label.cursor_column",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "backlight_enabled",
+              "label": "label.backlight_enabled",
+              "type": "boolean",
+              "required": true
+            },
+            {
+              "name": "display_enabled",
+              "label": "label.display_enabled",
+              "type": "boolean",
+              "required": true
+            },
+            {
+              "name": "cursor_enabled",
+              "label": "label.cursor_visible",
+              "type": "boolean",
+              "required": true
+            },
+            {
+              "name": "blink_enabled",
+              "label": "label.cursor_blinking",
+              "type": "boolean",
+              "required": true
+            },
+            {
+              "name": "text_direction",
+              "label": "label.text_direction",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "autoscroll_enabled",
+              "label": "label.autoscroll_enabled",
+              "type": "boolean",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "terminals": [
+        {
+          "id": "SDA",
+          "label": "SDA",
+          "capability": "i2c_write"
+        },
+        {
+          "id": "SCL",
+          "label": "SCL",
+          "capability": "i2c_write"
+        }
+      ]
+    }
+  ]
+}

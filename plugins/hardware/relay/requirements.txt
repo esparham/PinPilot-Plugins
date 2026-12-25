@@ -1,0 +1,2 @@
+gpiozero>=2.0,<3
+lgpio>=0.2.2.0,<0.3; platform_system == "Linux" and (platform_machine == "aarch64" or platform_machine == "armv7l" or platform_machine == "armv6l")

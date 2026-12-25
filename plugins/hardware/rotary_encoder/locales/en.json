@@ -1,0 +1,15 @@
+{
+  "stepCount": "{count} step | {count} steps",
+  "rotary_encoder.name": "Rotary encoder (KY-040)",
+  "rotary_encoder.description": "Quadrature encoder; connect CLK and DT to GPIO inputs.",
+  "label.value": "Value",
+  "label.wrap_steps": "Wrap steps",
+  "label.maximum_steps": "Maximum steps",
+  "label.debounce_seconds": "Debounce (seconds)",
+  "label.step_thresholds": "Step thresholds",
+  "help.step_thresholds": "Enter [minimum, maximum], or one integer to use it for both thresholds.",
+  "label.turned_clockwise": "Turned clockwise",
+  "label.turned_counterclockwise": "Turned counterclockwise",
+  "label.rotated": "Rotated",
+  "label.poll_interface": "Poll interface"
+}

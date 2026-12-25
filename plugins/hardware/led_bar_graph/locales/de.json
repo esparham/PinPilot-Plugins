@@ -1,0 +1,13 @@
+{
+  "on": "Ein",
+  "off": "Aus",
+  "led_bar_graph.name": "LED-Balkenanzeige (5 LEDs)",
+  "led_bar_graph.description": "LED-Balkenanzeige mit fünf Segmenten.",
+  "label.value": "Wert",
+  "label.pwm_brightness": "PWM-Helligkeit",
+  "label.turn_on": "Einschalten",
+  "label.turn_off": "Ausschalten",
+  "label.toggle": "Umschalten",
+  "label.set_power": "Ein-/Ausschalten",
+  "label.enabled": "Aktiviert"
+}

@@ -1,0 +1,135 @@
+{
+  "protocol": 2,
+  "plugin_id": "gpiozero-light_sensor",
+  "name": "Light sensor (LDR + RC)",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "light_sensor",
+      "controls": [
+        {
+          "action": "read"
+        }
+      ],
+      "status": {
+        "outputs": [
+          {
+            "output": "light",
+            "labels": {
+              "true": "light",
+              "false": "dark"
+            }
+          },
+          {
+            "output": "level",
+            "format": "percent"
+          }
+        ]
+      },
+      "icon": "☼",
+      "name": "light_sensor.name",
+      "category": "hardware",
+      "description": "light_sensor.description",
+      "direction": "sensor",
+      "interface": "gpio",
+      "pin_roles": [
+        "digital"
+      ],
+      "outputs": [
+        {
+          "name": "level",
+          "label": "label.light_level",
+          "type": "number",
+          "unit": "ratio",
+          "nullable": true
+        },
+        {
+          "name": "light",
+          "label": "label.light_detected",
+          "type": "boolean"
+        }
+      ],
+      "options": [
+        {
+          "name": "threshold",
+          "label": "label.light_threshold",
+          "type": "number",
+          "default": 0.1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "charge_time_limit",
+          "label": "label.charge_time_limit_seconds",
+          "type": "number",
+          "default": 0.1,
+          "min": 0.001
+        },
+        {
+          "name": "queue_len",
+          "label": "label.samples_to_average",
+          "type": "integer",
+          "default": 5,
+          "min": 1
+        }
+      ],
+      "events": [
+        {
+          "name": "dark",
+          "label": "label.dark",
+          "payload": [
+            {
+              "name": "level",
+              "label": "label.light_level",
+              "type": "number",
+              "unit": "ratio",
+              "nullable": true
+            }
+          ]
+        },
+        {
+          "name": "light",
+          "label": "label.light",
+          "payload": [
+            {
+              "name": "level",
+              "label": "label.light_level",
+              "type": "number",
+              "unit": "ratio",
+              "nullable": true
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "read",
+          "label": "label.read_sensor",
+          "result": [
+            {
+              "name": "level",
+              "label": "label.light_level",
+              "type": "number",
+              "unit": "ratio",
+              "nullable": true
+            },
+            {
+              "name": "light",
+              "label": "label.light_detected",
+              "type": "boolean"
+            }
+          ],
+          "sample_interval_ms": 1000
+        }
+      ],
+      "terminals": [
+        {
+          "id": "SIGNAL",
+          "label": "SIGNAL",
+          "capability": "rc_read"
+        }
+      ]
+    }
+  ]
+}

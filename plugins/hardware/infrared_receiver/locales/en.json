@@ -1,0 +1,10 @@
+{
+  "infrared_receiver.name": "Infrared remote receiver",
+  "infrared_receiver.description": "Receives NEC infrared remote button codes from an active-low 38 kHz receiver module.",
+  "hint.wiring": "Connect the receiver’s 3.3 V-compatible OUT to the selected GPIO and GND to Pi ground. Use the supply voltage specified by the module.",
+  "waiting.remote_button": "Waiting for a remote button press",
+  "label.last_code": "Last code",
+  "label.button_pressed": "Button pressed",
+  "label.remote_code": "Remote code",
+  "label.poll_interface": "Poll interface"
+}

@@ -1,0 +1,10 @@
+{
+  "off": "Off",
+  "led_char_display.name": "Seven-segment character display",
+  "led_char_display.description": "Seven segment pins plus decimal point.",
+  "label.value": "Value",
+  "label.active_high": "Active high",
+  "help.active_high": "Enable for common cathode. Disable for common anode.",
+  "label.display_character": "Display character",
+  "label.character": "Character"
+}

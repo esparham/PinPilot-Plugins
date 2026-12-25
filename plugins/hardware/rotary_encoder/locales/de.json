@@ -1,0 +1,15 @@
+{
+  "stepCount": "{count} Schritt | {count} Schritte",
+  "rotary_encoder.name": "Drehgeber (KY-040)",
+  "rotary_encoder.description": "Quadratur-Drehgeber. Schließe CLK und DT an GPIO-Eingänge an.",
+  "label.value": "Wert",
+  "label.wrap_steps": "Schritte umlaufen lassen",
+  "label.maximum_steps": "Maximale Schrittzahl",
+  "label.debounce_seconds": "Entprellzeit (Sekunden)",
+  "label.step_thresholds": "Schrittschwellenwerte",
+  "help.step_thresholds": "Gib [Minimum, Maximum] oder eine Ganzzahl für beide Schwellenwerte ein.",
+  "label.turned_clockwise": "Im Uhrzeigersinn gedreht",
+  "label.turned_counterclockwise": "Gegen den Uhrzeigersinn gedreht",
+  "label.rotated": "Gedreht",
+  "label.poll_interface": "Schnittstelle abfragen"
+}

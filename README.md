@@ -1,43 +1,27 @@
-# PinPilot official plugins
+# PinPilot Plugins
 
-This repository publishes optional protocol v2 packages for [PinPilot](https://github.com/esparham/PinPilot). Start with **Plugins → Marketplace** in PinPilot, or download a single `.pinpilot.zip` from Releases and upload it under **Installed**. Installation needs access to PyPI for any missing dependencies.
+Official add-ons for [PinPilot](https://github.com/esparham/PinPilot), a self-hosted automation app for Raspberry Pi and Linux. Install a plugin to add devices, hardware interfaces, or data sources to your PinPilot project.
 
-| Category | Packages |
+## Install a plugin
+
+1. Open PinPilot and go to **Plugins → Marketplace**.
+2. Find the plugin you want and select **Install**.
+
+You can also download the plugin's `.pinpilot.zip` file from the [latest release](https://github.com/esparham/PinPilot-Plugins/releases/latest) and upload it in PinPilot under **Plugins → Installed**. The PinPilot host needs access to PyPI if installation requires Python dependencies that are missing.
+
+## Available plugins
+
+| Category | Plugins |
 | --- | --- |
-| Hardware | Servo (position and angle), buzzer, infrared receiver, LCD1602, LED bar graph, LED board, seven-segment display, light sensor, MPU6050, addressable LEDs, RC522, relay, rotary encoder, rotary potentiometer, DHT11/DHT22, HC-SR04, PIR |
-| Hardware interfaces | L293D motor driver, MCP3008, PCA9685 PWM, ULN2003 stepper motor driver |
+| Hardware | Addressable LEDs, buzzer, DHT11/DHT22 temperature and humidity sensor, HC-SR04 distance sensor, infrared receiver, LCD1602, LED bar graph, LED board, light sensor, MPU6050, PIR motion sensor, RC522, relay, rotary encoder, rotary potentiometer, servo (position and angle), seven-segment display |
+| Hardware interfaces | L293D motor driver, MCP3008 analog-to-digital converter, PCA9685 PWM controller, ULN2003 stepper motor driver |
 | Data sources | Bluetooth LE, Email Client, FTP, Network Monitor, Serial / USB, SSH, Telegram Bot |
 
-For a single MCP3008 channel, install the interface and connect PinPilot's **Analog input** to a channel. These packages require the host SDK with `backend.plugins.sdk.gpio_hooks`. For real Pi GPIO, ensure the service user can access GPIO and SPI as needed. Building lgpio from source may require SWIG, Python headers and a compiler.
+For physical hardware, enable the relevant interfaces on your Pi and give the PinPilot service account access to them. See the [PinPilot hardware interface guide](https://github.com/esparham/PinPilot/blob/main/docs/HARDWARE_INTERFACES.md) for setup details.
 
-## First release
+## Develop a plugin
 
-1. Merge the corresponding PinPilot changes to the public host repository first. CI checks packages against its default branch.
-2. Create an empty public GitHub repository called `esparham/PinPilot-Plugins`. Keep Actions enabled.
-3. Before pushing, add the base64 Ed25519 private seed as an Actions repository secret named `CATALOG_SIGNING_KEY`. On the original development machine, the seed is in `.git/catalog.key`. Use the GitHub CLI from this directory to avoid displaying the value.
-
-   ```sh
-   gh secret set CATALOG_SIGNING_KEY --repo esparham/PinPilot-Plugins < .git/catalog.key
-   ```
-
-   Back up the key securely. It is local to this checkout and excluded from Git. A new clone will not have the key. To rotate, release PinPilot with the new public key in `backend/plugins/marketplace.py` and update the secret before publishing the next catalog.
-4. Push main. Check **Actions → Validate and publish plugins** and **Releases → Latest**. Each release contains a signed catalog.json and all plugin archives. Keep the latest release reserved for the catalog. Use **Run workflow** on main to retry.
-
-Protect main and review changes to build.py, dependencies and workflows before merging. Plugin Python runs with the service account's permissions.
-
-## Development
-
-Clone PinPilot beside this checkout and set up its Python environment and frontend dependencies (Node.js 22.22+). Set PINPILOT_HOST if the host checkout is elsewhere. The build compiles each Vue panel into its package. Run from here.
-
-```sh
-npm --prefix ../PinPilot/frontend ci
-../PinPilot/.venv/bin/python -m pip install -r plugins/data_sources/email_client/requirements.txt -r plugins/hardware/mpu6050/requirements.txt
-../PinPilot/.venv/bin/python -m unittest
-../PinPilot/.venv/bin/python build.py
-PYTHONPATH=../PinPilot ../PinPilot/.venv/bin/python integration.py
-```
-
-Keep each plugin under `plugins/<category>/<folder>` with plugin.json at its root, localized name and description in locales/en.json and locales/de.json, and its own requirements.txt. Only include distributable files. Keep plugin IDs and device kinds stable. Increment the changed plugin's numeric major.minor.patch version before merging. Unchanged plugins keep their versions. The workflow publishes a complete snapshot under a unique catalog tag so packages and checksums stay together. The client compares versions per plugin and never automatically downgrades.
+See the [PinPilot plugin development guide](https://github.com/esparham/PinPilot/blob/main/frontend/app/help/en/plugin-development.md) for package structure and examples. The [plugins directory](plugins/) contains the source for the packages listed above.
 
 
 ## Updates for bundled plugins

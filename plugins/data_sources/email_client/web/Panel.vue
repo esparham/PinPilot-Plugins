@@ -1172,7 +1172,6 @@ body {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: .75rem;
 }
 
 .service-tabs > [role="tabpanel"] {

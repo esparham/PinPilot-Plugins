@@ -22,8 +22,12 @@ def build(root, out):
             raise ValueError(f"Invalid or duplicate plugin ID {ident}")
         if meta["protocol"] != 2 or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", meta["version"]):
             raise ValueError(f"Invalid protocol or version for {ident}")
+        bundled_update = meta.get("bundled_update", False)
+        requires_pinpilot = meta.get("requires_pinpilot")
+        if not isinstance(bundled_update, bool) or (bundled_update and not requires_pinpilot):
+            raise ValueError(f"{ident}: bundled updates require a PinPilot version requirement")
         web = folder / "web"
-        if (web / "index.panel.ts").exists():
+        if any(web.rglob("*.panel.ts")):
             host = Path(os.getenv("PINPILOT_HOST", "../PinPilot")).resolve()
             subprocess.run(["node", str(host / "frontend/app/plugin-ui/panels.mjs"), str(folder.resolve())],
                            check=True, env={k: v for k, v in os.environ.items() if k != "CATALOG_SIGNING_KEY"})
@@ -37,7 +41,11 @@ def build(root, out):
                     continue
                 if file.is_symlink() or file.suffix in {".key", ".pyc"}:
                     raise ValueError(f"Unexpected package file {file}")
-                archive.writestr(ZipInfo(path.as_posix()), file.read_bytes(), compress_type=ZIP_DEFLATED)
+                contents = file.read_bytes()
+                if bundled_update and path.parts[0] == "web" and path.suffix == ".html":
+                    prefix = f"/plugin-ui/v1/panels/{ident}/"
+                    contents = contents.replace(prefix.encode(), f"/api/plugin-assets/{ident}/".encode())
+                archive.writestr(ZipInfo(path.as_posix()), contents, compress_type=ZIP_DEFLATED)
         device = meta["devices"][0]
         locales = {f.stem: json.loads(f.read_text()) for f in (folder / "locales").glob("*.json")}
 
@@ -54,6 +62,10 @@ def build(root, out):
             "description": localized("description"),
             "sha256": hashlib.sha256(package.read_bytes()).hexdigest(),
         }
+        if requires_pinpilot is not None:
+            entries[ident]["requires_pinpilot"] = requires_pinpilot
+        if bundled_update:
+            entries[ident]["bundled_update"] = True
     if not entries:
         raise ValueError("No packages found")
     return list(entries.values())

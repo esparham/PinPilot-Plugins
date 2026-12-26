@@ -38,3 +38,10 @@ PYTHONPATH=../PinPilot ../PinPilot/.venv/bin/python integration.py
 ```
 
 Keep each plugin under `plugins/<category>/<folder>` with plugin.json at its root, localized name and description in locales/en.json and locales/de.json, and its own requirements.txt. Only include distributable files. Keep plugin IDs and device kinds stable. Increment the changed plugin's numeric major.minor.patch version before merging. Unchanged plugins keep their versions. The workflow publishes a complete snapshot under a unique catalog tag so packages and checksums stay together. The client compares versions per plugin and never automatically downgrades.
+
+
+## Updates for bundled plugins
+
+To publish an independent update for a plugin bundled with PinPilot, put the updated package under the usual category and keep its existing plugin ID and device kinds. Set `"bundled_update": true` and an explicit `requires_pinpilot` range in plugin.json. Give the update a version higher than the version shipped with the compatible host. CI compiles the panel, points its HTML at the plugin archive's compiled assets and includes the opt-in flag and host requirement in the signed catalog.
+
+PinPilot offers the update through Marketplace on installations with a bundled recovery copy. **Repair** restores the copy from the installed PinPilot release and preserves device settings and workflow bindings. Host UI controls remain available through `window.PinPilotUI`.

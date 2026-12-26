@@ -1,5 +1,7 @@
 """Install the built packages into a disposable host and exercise mock devices."""
+import json
 import os
+import zipfile
 from pathlib import Path
 import subprocess
 import sys
@@ -10,13 +12,22 @@ def run(root):
     os.environ.update(PINPILOT_GPIO_MODE="mock", PINPILOT_DB_PATH=str(root / "test.db"),
                       PINPILOT_PLUGIN_DIR=str(root / "plugins"), PINPILOT_SECRET_FILE=str(root / "secret"))
     os.environ.pop("PINPILOT_MQTT_HOST", None)
-    from backend.plugins import package_directory, check_package, v2
+    from backend.plugins import bundled, package_directory, check_package, v2
 
     installed = set()
+    inventory = bundled.inventory()
     for archive in sorted(Path("dist").glob("*.pinpilot.zip")):
-        package = v2.install(package_directory(), archive.read_bytes(), check_package)
+        with zipfile.ZipFile(archive) as bundle:
+            metadata = json.loads(bundle.read("plugin.json"))
+        if metadata.get("bundled_update"):
+            ident = metadata["plugin_id"]
+            if ident not in inventory:
+                raise ValueError(f"{ident} is not bundled with PinPilot")
+            package = v2.install(bundled.state_directory(), archive.read_bytes(), check_package, builtin=True)
+        else:
+            package = v2.install(package_directory(), archive.read_bytes(), check_package)
+            installed.update(package.devices)
         v2.register(package)
-        installed.update(package.devices)
     expected = {
         "buzzer", "dht22", "distance", "infrared_receiver", "lcd1602_pcf8574",
         "led_bar_graph", "led_board", "led_char_display", "light_sensor", "mpu6050", "neopixel",

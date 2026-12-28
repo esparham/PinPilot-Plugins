@@ -176,6 +176,7 @@ class PicoApiTests(unittest.IsolatedAsyncioTestCase):
 
 class LocalBrokerTests(unittest.TestCase):
     def test_password_rotation_preserves_other_users(self):
+        import os
         import shutil
         import socket
         import threading
@@ -186,7 +187,8 @@ class LocalBrokerTests(unittest.TestCase):
         if not (shutil.which("mosquitto") and shutil.which("mosquitto_passwd")):
             self.skipTest("Local Mosquitto tools unavailable")
 
-        with tempfile.TemporaryDirectory() as folder:
+        config_parent = os.environ.get("PINPILOT_MOSQUITTO_TEST_DIR")
+        with tempfile.TemporaryDirectory(dir=config_parent, prefix="pinpilot-mqtt-") as folder:
             passwd = Path(folder) / "passwd"
             for name, password in (("other", "other-demo"), ("pico", "old-demo"), ("pico", "new:demo")):
                 line = linux_broker.hash_account("mosquitto_passwd", name, password)
@@ -197,16 +199,24 @@ class LocalBrokerTests(unittest.TestCase):
                 port = sock.getsockname()[1]
             conf = Path(folder) / "mosquitto.conf"
             conf.write_text(f"listener {port} 127.0.0.1\nallow_anonymous false\npassword_file {passwd}\n")
-            process = subprocess.Popen(["mosquitto", "-c", str(conf)], stdout=subprocess.DEVNULL,
-                                       stderr=subprocess.DEVNULL)
+            broker_log = self.enterContext(tempfile.TemporaryFile(mode="w+t", encoding="utf-8", errors="replace"))
+            process = subprocess.Popen(["mosquitto", "-c", str(conf)], stdout=broker_log,
+                                       stderr=subprocess.STDOUT)
             try:
                 for _ in range(50):
+                    if process.poll() is not None:
+                        break
                     try:
                         with socket.create_connection(("127.0.0.1", port), timeout=.2):
                             break
                     except OSError:
                         time.sleep(.05)
-                self.assertIsNone(process.poll())
+                else:
+                    broker_log.seek(0)
+                    self.fail(f"Mosquitto did not accept connections:\n{broker_log.read()}")
+                if process.poll() is not None:
+                    broker_log.seek(0)
+                    self.fail(f"Mosquitto exited with status {process.returncode}:\n{broker_log.read()}")
                 for name, password, expected in (("other", "other-demo", True), ("pico", "old-demo", False),
                                                  ("pico", "new:demo", True)):
                     ready = threading.Event()
@@ -236,8 +246,13 @@ class LocalBrokerTests(unittest.TestCase):
                         client.disconnect()
                         client.loop_stop()
             finally:
-                process.terminate()
-                process.wait(timeout=5)
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
 
 
 class BrokerInstallerTests(unittest.TestCase):

@@ -38,7 +38,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y mosquitto
+          # The packaged broker can read its configuration tree under AppArmor.
+          sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" /etc/mosquitto/conf.d/pinpilot-tests
       - name: Run plugin behavior suites
+        env:
+          PINPILOT_MOSQUITTO_TEST_DIR: /etc/mosquitto/conf.d/pinpilot-tests
         run: python -m tests
       - run: python build.py
       - name: Validate release archives

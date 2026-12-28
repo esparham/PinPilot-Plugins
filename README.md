@@ -66,6 +66,8 @@ Bundled plugin suites live in `bundled/<category>/<package-folder-name>/tests/`
 and exercise the bundled source in `PINPILOT_HOST`. To run a bundled suite from
 VS Code, add both checkouts to the same trusted workspace and select the bundled
 plugin folder in PinPilot. Install Mosquitto to exercise the Pico broker integration.
+If the broker is confined by AppArmor, set `PINPILOT_MOSQUITTO_TEST_DIR` to a
+private directory that the broker profile allows it to read.
 
 Add a `test_*.py` file in the owning plugin's suite with a
 `unittest.TestCase` that exercises the plugin with mock inputs. Shared test

@@ -110,19 +110,42 @@ export async function testPanel(title, behavior = async () => {}) {
 export function testReadPanel(initial, reply, after, expected) {
   return testPanel('read actions, correlated replies, error recovery, and live readings', async ({ open, send, lastRequest }) => {
     const { page, frame } = await open({ ports: initial, autoReply: false })
+    const body = frame.locator('body')
     const button = frame.getByRole('button', { name: 'Read now' })
+    await body.evaluate(async () => { await document.fonts.ready })
     const position = await button.boundingBox()
-    await button.click()
+
+    const read = async (afterId = 0) => {
+      await button.click()
+      const message = await page.waitForFunction(id =>
+        requests.find(request => request.type === 'action' && request.id > id), afterId)
+      try {
+        const request = await message.jsonValue()
+        assert.equal(request.action, 'read')
+        return request.id
+      } finally {
+        await message.dispose()
+      }
+    }
+
+    const firstId = await read()
     assert.equal(await button.isDisabled(), true)
-    const request = await lastRequest(page)
-    assert.equal(request.action, 'read')
-    await send(page, { type: 'actionResult', id: request.id + 10, result: reply })
+    const unrelatedId = firstId + 10
+    await body.evaluate((element, id) => {
+      function received(event) {
+        if (event.source !== parent || event.data?.type !== 'actionResult' || event.data.id !== id) return
+        window.removeEventListener('message', received)
+        element.dataset.testReplyReceived = String(id)
+      }
+      window.addEventListener('message', received)
+    }, unrelatedId)
+    await send(page, { type: 'actionResult', id: unrelatedId, result: reply })
+    await frame.locator(`body[data-test-reply-received="${unrelatedId}"]`).waitFor({ state: 'attached' })
     assert.equal(await button.isDisabled(), true)
-    await send(page, { type: 'error', id: request.id, message: 'Temporary read failure' })
+    await send(page, { type: 'error', id: firstId, message: 'Temporary read failure' })
     await frame.getByRole('alert').getByText('Temporary read failure').waitFor()
-    await button.click()
-    const retry = await lastRequest(page)
-    await send(page, { type: 'actionResult', id: retry.id, result: reply })
+    const retryId = await read(firstId)
+    await send(page, { type: 'actionResult', id: retryId, result: reply })
     await frame.getByText('Action completed.', { exact: true }).waitFor()
     assert.equal(Math.round((await button.boundingBox()).y), Math.round(position.y), 'Feedback must not move controls')
     await send(page, { type: 'state', state: { available: true, ports: after } })

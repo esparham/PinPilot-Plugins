@@ -78,4 +78,10 @@ def run_panel_test(script, package):
     with tempfile.TemporaryDirectory(prefix="pinpilot-plugin-panel-") as directory:
         destination = Path(directory) / package.name
         compile_panel(source, destination)
-        subprocess.run(["node", str(script), str(destination), str(HOST)], check=True)
+        result = subprocess.run(
+            ["node", str(script), str(destination), str(HOST)],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace",
+        )
+        if result.returncode:
+            raise AssertionError(f"{package.name} browser tests exited with {result.returncode}:\n{result.stdout}")
+        print(result.stdout, end="", flush=True)

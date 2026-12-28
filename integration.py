@@ -1,10 +1,8 @@
-"""Install the built packages into a disposable host and exercise mock devices."""
+"""Verify installation of the release archives in a disposable mock host."""
 import json
 import os
 import zipfile
 from pathlib import Path
-import subprocess
-import sys
 import tempfile
 
 
@@ -38,29 +36,8 @@ def run(root):
     }
     if expected != installed:
         raise RuntimeError(f"Missing devices: {expected - installed}, unexpected: {installed - expected}")
-    tests = [
-        "test_hardware.MotionSensorTests",
-        "test_hardware.MPU6050Tests",
-        "test_hardware.RC522Tests",
-        "plugins.test_interfaces",
-        "plugins.test_email_client",
-        "plugins.test_ftp",
-        "plugins.test_monitor_sources",
-        "plugins.test_telegram_bot",
-        "plugins.test_infrared_receiver",
-        "test_roadmap.RoadmapTests.test_analog_interfaces_publish_threshold_ports_and_keep_pico_sampling",
-        "test_roadmap.RoadmapTests.test_rc522_polls_and_triggers_once_per_tag_presentation",
-        "test_roadmap.RoadmapTests.test_rc522_block_actions_validate_target_and_skip_sector_trailers",
-        "plugins.test_v2.PluginV2Tests.test_mpu6050_publishes_mock_readings_and_shares_i2c_pins_by_address",
-        "plugins.test_v2.PluginV2Tests.test_mpu6050_completed_read_sends_zero_acceleration_to_result_viewer",
-        "plugins.test_v2.PluginV2Tests.test_infrared_code_reaches_result_viewer_in_draft_and_live_runs",
-        "plugins.test_v2.PluginV2Tests.test_device_status_uses_a_declared_output_and_is_exposed_to_the_ui",
-        "plugins.test_v2.PluginV2Tests.test_device_status_can_select_multiple_outputs_in_display_order",
-        "plugins.test_v2.PluginV2Tests.test_motion_trigger_draft_uses_the_last_matching_sensor_event",
-        "plugins.test_v2.PluginV2Tests.test_official_sensors",
-        "test_roadmap.RoadmapTests.test_hardware_samples_without_a_workflow_and_shares_reads_with_thresholds",
-    ]
-    subprocess.run([sys.executable, "-m", "unittest", "-v", *("backend.tests." + t for t in tests)], check=True)
+    print(f"Installed and started workers for {len(installed)} add-on device kinds")
+
 
 
 if __name__ == "__main__":

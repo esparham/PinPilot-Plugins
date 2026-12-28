@@ -1,0 +1,7 @@
+# Test environment for all official add-ons. Install PinPilot's host
+# requirements separately from the checkout named by PINPILOT_HOST.
+-r plugins/data_sources/bluetooth_le/requirements.txt
+-r plugins/data_sources/email_client/requirements.txt
+-r plugins/data_sources/serial_usb/requirements.txt
+-r plugins/data_sources/telegram_bot/requirements.txt
+-r plugins/hardware/mpu6050/requirements.txt

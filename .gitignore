@@ -5,3 +5,5 @@ __pycache__/
 .env
 *.panel.js
 *.panel.css
+node_modules/
+host/

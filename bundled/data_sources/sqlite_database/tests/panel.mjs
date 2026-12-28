@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+import { testPanel } from '../../../../tests/panel.mjs'
+
+await testPanel('SQLite shared inputs validate filters, dialogs support cancel, and unavailable state is visible', async ({ open, lastRequest, send }) => {
+  const { page, frame } = await open({
+    options: { storage_key: 'test-records' },
+    replies: { collections: { collections: ['readings'] }, query: { rows: [], next_cursor: null }, list_backups: { backups: ['snapshot.sqlite'] } },
+  })
+  await frame.getByText('No records match this query.', { exact: true }).waitFor()
+  await frame.getByLabel('Top-level field', { exact: true }).fill('value')
+  await frame.getByRole('combobox', { name: 'Comparison', exact: true }).click()
+  await frame.getByRole('option', { name: 'Equals (JSON)' }).click()
+  await frame.getByLabel('Filter value (JSON)', { exact: true }).fill('{bad')
+  const before = await page.evaluate(() => requests.length)
+  await frame.getByRole('button', { name: 'Run query' }).click()
+  await frame.getByRole('alert').getByText('Enter a valid JSON value.').waitFor()
+  assert.equal(await page.evaluate(() => requests.length), before)
+  await frame.getByLabel('Filter value (JSON)', { exact: true }).fill('false')
+  await frame.getByRole('button', { name: 'Run query' }).click()
+  await page.waitForFunction(before => requests.length === before + 1, before)
+  assert.equal((await lastRequest(page)).parameters.filter_value, false)
+  await frame.getByRole('button', { name: 'New collection', exact: true }).click()
+  const dialog = frame.getByRole('dialog', { name: 'New collection', exact: true })
+  await dialog.getByLabel('Collection', { exact: true }).fill('Invalid Key')
+  await dialog.getByRole('button', { name: 'Continue' }).click()
+  assert.equal(await dialog.isVisible(), true)
+  await dialog.getByLabel('Collection', { exact: true }).fill('new-data')
+  await dialog.getByLabel('Collection', { exact: true }).press('Enter')
+  await page.waitForFunction(() => requests.at(-1)?.type === 'editJson')
+  const edit = await lastRequest(page)
+  await send(page, { type: 'editJsonResult', id: edit.id, accepted: true, value: { count: 0 } })
+  await frame.getByText('Record saved.', { exact: true }).waitFor()
+  assert.equal(await page.evaluate(() => requests.some(request => request.action === 'insert' && request.parameters.collection === 'new-data')), true)
+  await frame.getByRole('button', { name: 'Remove', exact: true }).click()
+  await frame.getByRole('alertdialog').getByRole('button', { name: 'Cancel' }).click()
+  assert.equal(await page.evaluate(() => requests.some(request => request.action === 'remove_backup')), false)
+  await send(page, { type: 'state', state: { available: false } })
+  await frame.getByRole('alert').getByText('Database is unavailable. Check the source settings.').waitFor()
+  await page.close()
+})

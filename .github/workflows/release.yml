@@ -27,13 +27,32 @@ jobs:
         with:
           node-version: '22.24.0'
       - run: npm --prefix host/frontend ci
+      - run: npm --prefix host/frontend run build:plugin-ui
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r host/backend/requirements.txt -r plugins/hardware/mpu6050/requirements.txt -r plugins/data_sources/email_client/requirements.txt -r plugins/data_sources/serial_usb/requirements.txt -r host/backend/plugins/hardware_interfaces/pico_interface/requirements.txt
-      - run: python -m unittest
+      - run: python -m pip install -r host/backend/requirements.txt -r requirements-test.txt -r host/backend/plugins/hardware_interfaces/pico_interface/requirements.txt
+      - name: Install Mosquitto for the Pico broker tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mosquitto
+          # The packaged broker can read its configuration tree under AppArmor.
+          sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" /etc/mosquitto/conf.d/pinpilot-tests
+      - name: Run plugin behavior suites
+        env:
+          PINPILOT_MOSQUITTO_TEST_DIR: /etc/mosquitto/conf.d/pinpilot-tests
+        run: python -m tests
       - run: python build.py
-      - name: Install archives and test devices in mock mode
+      - name: Validate release archives
+        env:
+          PYTHONPATH: host
+        run: |
+          for zip in dist/*.pinpilot.zip; do
+            python -m backend.plugins.validate_package "$zip" --check-runtime
+          done
+      - name: Install release archives in mock mode
         env:
           PYTHONPATH: host
         run: python integration.py
@@ -59,11 +78,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install cryptography
+      - run: python -m pip install -r host/backend/requirements.txt
       - run: python build.py
         env:
           RELEASE_TAG: catalog-${{ github.run_id }}-${{ github.run_attempt }}
           CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+      - name: Validate the archives being published
+        env:
+          PYTHONPATH: host
+        run: |
+          for zip in dist/*.pinpilot.zip; do
+            python -m backend.plugins.validate_package "$zip" --check-runtime
+          done
       - run: gh release create "$TAG" dist/* --target "$GITHUB_SHA" --latest --generate-notes
         env:
           TAG: catalog-${{ github.run_id }}-${{ github.run_attempt }}

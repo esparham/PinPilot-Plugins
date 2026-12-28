@@ -36,6 +36,47 @@ PINPILOT_HOST=../PinPilot ../PinPilot/.venv/bin/python build.py
 
 Local packages appear under `dist/`. The GitHub Actions release workflow builds the archives and publishes the signed catalog consumed by Marketplace.
 
+## Test before pushing
+
+Set up the PinPilot checkout alongside this repository. From the
+PinPilot-Plugins root, prepare the Python and browser test dependencies.
+
+```sh
+export PINPILOT_HOST=../PinPilot
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r "$PINPILOT_HOST/backend/requirements.txt" \
+  -r "$PINPILOT_HOST/backend/plugins/hardware_interfaces/pico_interface/requirements.txt" \
+  -r requirements-test.txt
+npm --prefix "$PINPILOT_HOST/frontend" ci
+npm --prefix "$PINPILOT_HOST/frontend" run build:plugin-ui
+npm ci
+npx playwright install chromium
+```
+
+Run `python -m tests` for all plugins or `python -m tests email_client` for one.
+Use the package folder name under `plugins/<category>/`. This is also the command
+run by **PinPilot: Run Plugin Tests** for the selected package when you open this
+repository in a trusted VS Code workspace. Use the same setup on a Remote SSH
+host. Keep the PinPilot checkout next to this repository or make
+`PINPILOT_HOST` available to the workspace extension host.
+
+For add-ons, put test files in `plugins/<category>/<package-folder-name>/tests/`.
+Bundled plugin suites live in `bundled/<category>/<package-folder-name>/tests/`
+and exercise the bundled source in `PINPILOT_HOST`. To run a bundled suite from
+VS Code, add both checkouts to the same trusted workspace and select the bundled
+plugin folder in PinPilot. Install Mosquitto to exercise the Pico broker integration.
+If the broker is confined by AppArmor, set `PINPILOT_MOSQUITTO_TEST_DIR` to a
+private directory that the broker profile allows it to read.
+
+Add a `test_*.py` file in the owning plugin's suite with a
+`unittest.TestCase` that exercises the plugin with mock inputs. Shared test
+fixtures are in `tests/`. Panel tests compile the plugin panel into a temporary
+directory and drive it with Chromium. CI runs each plugin suite before creating
+ZIPs, validates the archives with PinPilot's runtime validator, and checks
+installation in a disposable mock host. The release ZIPs are built from the
+package directories under `plugins/`.
+
 ## Updates for bundled plugins
 
 Retain the bundled package's plugin ID and device kinds. Set `"bundled_update": true` and an explicit `requires_pinpilot` range in `plugin.json`. Set the update's version higher than the version shipped with the compatible host. Release builds include compiled panels and the catalog metadata required by the host. The shared UI controls remain available through `window.PinPilotUI`.

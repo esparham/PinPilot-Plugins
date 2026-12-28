@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import { testPanel } from '../../../../tests/panel.mjs'
+
+await testPanel('file logger sends both formats and confirms clearing the current file', async ({ open, lastRequest }) => {
+  const { page, frame } = await open({ ports: { line_count: 12, bytes_written: 600, last_line: 'Previous reading' } })
+  await frame.getByText('Input format', { exact: true }).waitFor()
+  await frame.getByLabel('Message', { exact: true }).fill('A test reading')
+  await frame.getByRole('button', { name: 'Write to log' }).click()
+  await frame.getByText('Action completed.', { exact: true }).waitFor()
+  assert.deepEqual((await lastRequest(page)).parameters, { message: 'A test reading', level: 'info' })
+  await frame.getByRole('combobox').click()
+  await frame.getByRole('option', { name: 'JSON', exact: true }).click()
+  await frame.getByLabel('Record (JSON or text)', { exact: true }).fill('{"value":42}')
+  await frame.getByRole('button', { name: 'Write to log' }).click()
+  await page.waitForFunction(() => requests.length === 2)
+  assert.equal((await lastRequest(page)).action, 'log_record')
+  await frame.getByRole('button', { name: 'Clear log file', exact: true }).click()
+  await frame.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
+  assert.equal(await page.evaluate(() => requests.length), 2)
+  await frame.getByRole('button', { name: 'Clear log file', exact: true }).click()
+  await frame.getByRole('dialog').getByRole('button', { name: 'Delete current file' }).click()
+  await page.waitForFunction(() => requests.length === 3)
+  assert.equal((await lastRequest(page)).action, 'clear')
+  await page.close()
+})

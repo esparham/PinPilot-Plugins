@@ -35,7 +35,8 @@ def build(root, out):
         with ZipFile(package, "w") as archive:
             for file in sorted(folder.rglob("*")):
                 path = file.relative_to(folder)
-                if not file.is_file() or any(p.startswith(".") or p == "__pycache__" for p in path.parts):
+                if not file.is_file() or any(p.startswith(".") or p in {"__pycache__", "tests", "node_modules", "requirements-test.txt"}
+                                             for p in path.parts):
                     continue
                 if file.suffix in {".vue", ".ts"}:
                     continue

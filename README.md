@@ -16,7 +16,9 @@ Use **Plugins → Updates** for newer compatible packages. Disconnect affected d
 
 ## Available plugins
 
-| Category | Plugins |
+Browse the package directories below for the source inventory. For versions you can install, use PinPilot Marketplace or [browse releases](https://github.com/esparham/PinPilot-Plugins/releases/latest).
+
+| Category | Examples |
 | --- | --- |
 | [Hardware](plugins/hardware/) | Addressable LEDs, buzzer, DHT11/DHT22 temperature and humidity sensor, HC-SR04 distance sensor, infrared receiver, LCD1602, LED bar graph, LED board, light sensor, MPU6050, PIR motion sensor, RC522, relay, rotary encoder, rotary potentiometer, servo (position and angle), seven-segment display |
 | [Hardware interfaces](plugins/hardware_interfaces/) | L293D motor driver, MCP3008 analog-to-digital converter, PCA9685 PWM controller, ULN2003 stepper motor driver |
@@ -74,8 +76,8 @@ Add a `test_*.py` file in the owning plugin's suite with a
 fixtures are in `tests/`. Panel tests compile the plugin panel into a temporary
 directory and drive it with Chromium. CI runs each plugin suite before creating
 ZIPs, validates the archives with PinPilot's runtime validator, and checks
-installation in a disposable mock host. The release ZIPs are built from the
-package directories under `plugins/`.
+installation in a disposable mock host against the source manifests. The
+release ZIPs are built from the package directories under `plugins/`.
 
 ## Updates for bundled plugins
 

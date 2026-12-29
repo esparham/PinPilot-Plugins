@@ -1,9 +1,10 @@
 """Verify installation of the release archives in a disposable mock host."""
+
 import json
 import os
-import zipfile
 from pathlib import Path
 import tempfile
+import zipfile
 
 
 def run(root):
@@ -12,32 +13,41 @@ def run(root):
     os.environ.pop("PINPILOT_MQTT_HOST", None)
     from backend.plugins import bundled, package_directory, check_package, v2
 
-    installed = set()
+    expected = {}
+    for manifest in sorted(Path("plugins").glob("*/*/plugin.json")):
+        metadata = json.loads(manifest.read_text())
+        expected[metadata["plugin_id"]] = (bool(metadata.get("bundled_update")),
+                                           set(device["kind"] for device in metadata["devices"]))
+    if not expected:
+        raise RuntimeError("No source plugin manifests found")
+
+    installed = {}
     inventory = bundled.inventory()
     for archive in sorted(Path("dist").glob("*.pinpilot.zip")):
+        data = archive.read_bytes()
         with zipfile.ZipFile(archive) as bundle:
             metadata = json.loads(bundle.read("plugin.json"))
-        if metadata.get("bundled_update"):
-            ident = metadata["plugin_id"]
+        ident = metadata["plugin_id"]
+        if ident in installed:
+            raise RuntimeError(f"Multiple release archives for {ident}")
+        bundled_update = bool(metadata.get("bundled_update"))
+        if bundled_update:
             if ident not in inventory:
                 raise ValueError(f"{ident} is not bundled with PinPilot")
-            package = v2.install(bundled.state_directory(), archive.read_bytes(), check_package, builtin=True)
+            package = v2.install(bundled.state_directory(), data, check_package, builtin=True)
         else:
-            package = v2.install(package_directory(), archive.read_bytes(), check_package)
-            installed.update(package.devices)
+            package = v2.install(package_directory(), data, check_package)
         v2.register(package)
-    expected = {
-        "buzzer", "dht22", "distance", "infrared_receiver", "lcd1602_pcf8574",
-        "led_bar_graph", "led_board", "led_char_display", "light_sensor", "mpu6050", "neopixel",
-        "pir", "rc522", "relay", "rotary_encoder", "rotary_potentiometer", "servo",
-        "dc_motor", "l293d_interface", "mcp3008_interface", "pca9685_interface", "uln2003_interface",
-        "unipolar_stepper", "bluetooth_le", "email_client", "ftp", "network_monitor", "serial_usb",
-        "ssh", "telegram_bot",
-    }
-    if expected != installed:
-        raise RuntimeError(f"Missing devices: {expected - installed}, unexpected: {installed - expected}")
-    print(f"Installed and started workers for {len(installed)} add-on device kinds")
+        installed[package.id] = (bundled_update, set(package.devices))
 
+    missing = expected.keys() - installed.keys()
+    unexpected = installed.keys() - expected.keys()
+    mismatched = {ident for ident in expected.keys() & installed.keys()
+                  if expected[ident] != installed[ident]}
+    if missing or unexpected or mismatched:
+        raise RuntimeError(f"Missing packages: {sorted(missing)}, unexpected packages: {sorted(unexpected)}, "
+                           f"mismatched device kinds or update status: {sorted(mismatched)}")
+    print(f"Installed and started workers for {len(installed)} plugin packages")
 
 
 if __name__ == "__main__":

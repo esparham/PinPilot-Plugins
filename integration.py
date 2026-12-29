@@ -32,7 +32,7 @@ def run(root):
         "pir", "rc522", "relay", "rotary_encoder", "rotary_potentiometer", "servo",
         "dc_motor", "l293d_interface", "mcp3008_interface", "pca9685_interface", "uln2003_interface",
         "unipolar_stepper", "bluetooth_le", "email_client", "ftp", "network_monitor", "serial_usb",
-        "ssh", "telegram_bot",
+        "google_sheets", "ssh", "telegram_bot",
     }
     if expected != installed:
         raise RuntimeError(f"Missing devices: {expected - installed}, unexpected: {installed - expected}")

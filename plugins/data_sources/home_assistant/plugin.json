@@ -1,0 +1,135 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-home-assistant",
+  "name": "Home Assistant",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "home_assistant",
+      "name": "title",
+      "description": "description",
+      "icon": "⌂",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "options": [
+        {
+          "name": "url",
+          "label": "url",
+          "type": "text",
+          "required": true,
+          "help": "urlHelp"
+        },
+        {
+          "name": "token",
+          "label": "token",
+          "type": "secret",
+          "required": true,
+          "help": "haTokenHelp"
+        }
+      ],
+      "actions": [
+        {
+          "name": "list_entities",
+          "label": "loadEntities",
+          "parameters": [],
+          "result": [
+            {
+              "name": "entities",
+              "label": "entities",
+              "type": "array",
+              "workflow_only": true
+            }
+          ]
+        },
+        {
+          "name": "read_entity",
+          "label": "readEntity",
+          "parameters": [
+            {
+              "name": "entity_id",
+              "label": "entityId",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "result": [
+            {
+              "name": "entity_id",
+              "label": "entityId",
+              "type": "text"
+            },
+            {
+              "name": "state",
+              "label": "state",
+              "type": "text"
+            },
+            {
+              "name": "attributes",
+              "label": "attributes",
+              "type": "object",
+              "workflow_only": true
+            },
+            {
+              "name": "last_updated",
+              "label": "updated",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "call_service",
+          "label": "callService",
+          "parameters": [
+            {
+              "name": "service",
+              "label": "service",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "entity_id",
+              "label": "entityId",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "data",
+              "label": "serviceData",
+              "type": "object",
+              "default": {}
+            }
+          ],
+          "result": [
+            {
+              "name": "ok",
+              "label": "ok",
+              "type": "boolean"
+            },
+            {
+              "name": "changed_entities",
+              "label": "changed",
+              "type": "array"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "entity_id",
+          "label": "entityId",
+          "type": "text"
+        },
+        {
+          "name": "state",
+          "label": "state",
+          "type": "text"
+        }
+      ],
+      "panels": {
+        "source": "index.html"
+      }
+    }
+  ]
+}

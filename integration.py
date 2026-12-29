@@ -30,7 +30,7 @@ def run(root):
         "buzzer", "dht22", "distance", "infrared_receiver", "lcd1602_pcf8574",
         "led_bar_graph", "led_board", "led_char_display", "light_sensor", "mpu6050", "neopixel",
         "pir", "rc522", "relay", "rotary_encoder", "rotary_potentiometer", "servo",
-        "dc_motor", "l293d_interface", "mcp3008_interface", "pca9685_interface", "uln2003_interface",
+        "home_assistant", "dc_motor", "l293d_interface", "mcp3008_interface", "pca9685_interface", "uln2003_interface",
         "unipolar_stepper", "bluetooth_le", "email_client", "ftp", "network_monitor", "serial_usb",
         "ssh", "telegram_bot",
     }

@@ -1,0 +1,139 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-google-sheets",
+  "name": "Google Sheets",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "google_sheets",
+      "name": "title",
+      "description": "description",
+      "icon": "▦",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "options": [
+        {
+          "name": "spreadsheet_id",
+          "label": "spreadsheet",
+          "type": "text",
+          "required": true,
+          "help": "sheetHelp"
+        },
+        {
+          "name": "client_id",
+          "label": "clientId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "client_secret",
+          "label": "clientSecret",
+          "type": "secret",
+          "required": true
+        },
+        {
+          "name": "refresh_token",
+          "label": "refreshToken",
+          "type": "secret",
+          "required": true,
+          "help": "refreshHelp"
+        }
+      ],
+      "actions": [
+        {
+          "name": "read_rows",
+          "label": "readRows",
+          "parameters": [
+            {
+              "name": "range",
+              "label": "range",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "result": [
+            {
+              "name": "range",
+              "label": "range",
+              "type": "text"
+            },
+            {
+              "name": "rows",
+              "label": "rows",
+              "type": "array",
+              "workflow_only": true
+            },
+            {
+              "name": "row_count",
+              "label": "rowCount",
+              "type": "integer"
+            }
+          ]
+        },
+        {
+          "name": "append_row",
+          "label": "appendRow",
+          "parameters": [
+            {
+              "name": "range",
+              "label": "range",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "values",
+              "label": "values",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "input_mode",
+              "label": "inputMode",
+              "type": "text",
+              "default": "RAW",
+              "options": [
+                {
+                  "value": "RAW",
+                  "label": "raw"
+                },
+                {
+                  "value": "USER_ENTERED",
+                  "label": "userEntered"
+                }
+              ]
+            }
+          ],
+          "result": [
+            {
+              "name": "range",
+              "label": "range",
+              "type": "text"
+            },
+            {
+              "name": "row_count",
+              "label": "rowCount",
+              "type": "integer"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "range",
+          "label": "range",
+          "type": "text"
+        },
+        {
+          "name": "row_count",
+          "label": "rowCount",
+          "type": "integer"
+        }
+      ],
+      "panels": {
+        "source": "index.html"
+      }
+    }
+  ]
+}

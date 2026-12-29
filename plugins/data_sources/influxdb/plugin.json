@@ -1,0 +1,127 @@
+{
+  "protocol": 2,
+  "plugin_id": "pinpilot-influxdb",
+  "name": "InfluxDB",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "devices": [
+    {
+      "kind": "influxdb",
+      "name": "title",
+      "description": "description",
+      "icon": "▥",
+      "category": "source",
+      "direction": "source",
+      "interface": "virtual",
+      "options": [
+        {
+          "name": "url",
+          "label": "url",
+          "type": "text",
+          "required": true,
+          "help": "urlHelp"
+        },
+        {
+          "name": "organization",
+          "label": "organization",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "bucket",
+          "label": "bucket",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "token",
+          "label": "token",
+          "type": "secret",
+          "required": true,
+          "help": "influxTokenHelp"
+        }
+      ],
+      "actions": [
+        {
+          "name": "check_health",
+          "label": "checkHealth",
+          "parameters": [],
+          "result": [
+            {
+              "name": "ok",
+              "label": "ok",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "write_point",
+          "label": "writePoint",
+          "parameters": [
+            {
+              "name": "measurement",
+              "label": "measurement",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "fields",
+              "label": "fields",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "tags",
+              "label": "tags",
+              "type": "object",
+              "default": {}
+            },
+            {
+              "name": "timestamp",
+              "label": "timestamp",
+              "type": "text",
+              "default": "",
+              "help": "timestampHelp"
+            },
+            {
+              "name": "decimal_fields",
+              "label": "decimalFields",
+              "type": "array",
+              "default": [],
+              "items": {
+                "type": "text"
+              }
+            }
+          ],
+          "result": [
+            {
+              "name": "written",
+              "label": "written",
+              "type": "boolean"
+            },
+            {
+              "name": "measurement",
+              "label": "measurement",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "written",
+          "label": "written",
+          "type": "boolean"
+        },
+        {
+          "name": "measurement",
+          "label": "measurement",
+          "type": "text"
+        }
+      ],
+      "panels": {
+        "source": "index.html"
+      }
+    }
+  ]
+}
